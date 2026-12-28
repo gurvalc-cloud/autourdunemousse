@@ -136,9 +136,14 @@ def quete(r=''):
     return f'<ol class="quete" data-quete>{"".join(sortie)}</ol>'
 
 
+def accroches(francais):
+    """Les photos du mur. « fr:nom » n'est accrochée que dans le cabinet français."""
+    return [n.removeprefix('fr:') for n in lire('cabinet.json') if francais or not n.startswith('fr:')]
+
+
 def mur(r=''):
     sortie = []
-    for nom in lire('cabinet.json'):
+    for nom in accroches(not r):
         nom, _, classe = nom.partition(' ')
         tailles = {'large': '(max-width:820px) 90vw, 52vw', 'petite': '(max-width:820px) 44vw, 22vw', 'moitie': '(max-width:820px) 44vw, 38vw'}.get(classe, '(max-width:820px) 44vw, 30vw')
         sortie.append(f'<li{f" class={chr(34)}{classe}{chr(34)}" if classe else ""} id="{nom}">{photo(nom, r, tailles)}</li>')
@@ -367,6 +372,8 @@ def charge_pages():
     return pages
 
 
+# Ce qui n'existe que dans la page française, entre {{fr}} et {{/fr}} : rien à traduire ailleurs.
+SEUL_FR = re.compile(r'\{\{fr\}\}(.*?)\{\{/fr\}\}', re.S)
 PIECE = re.compile(r'\{\{(\w+)(?:\s+([^}]*))?\}\}')
 OPTIONS = lambda mots: {k: {'non': False, 'oui': True}.get(v, v) for k, v in (m.split('=', 1) for m in mots)}
 
@@ -409,19 +416,25 @@ def donnees_structurees(nom, p, url, L):
         g.append(serie)
         g.append({'@type': 'PodcastEpisode', '@id': url + '#episode', 'name': ep['titre'], 'url': url, 'description': ep['resume'], 'datePublished': ep['sortie'], 'episodeNumber': ep['rang'], 'timeRequired': f'PT{round(ep["duree"] / 60)}M', 'associatedMedia': {'@id': url + '#video'}, 'partOfSeries': {'@id': SITE + '#serie'}, 'actor': [{'@id': SITE + '#guru-bhai'}, {'@id': SITE + '#hale'}]})
     vues = PIECE.findall(p['corps'])
-    noms = [reste.split('|')[0].strip() for quoi, reste in vues if quoi == 'photo'] + ([x.split()[0] for x in lire('cabinet.json')] if any(q == 'mur' for q, _ in vues) else [])
+    noms = [reste.split('|')[0].strip() for quoi, reste in vues if quoi == 'photo'] + ([x.split()[0] for x in accroches(L == 'fr')] if any(q == 'mur' for q, _ in vues) else [])
     for n in dict.fromkeys(noms):
         ph = PHOTOS[n]
-        g.append({'@type': 'ImageObject', 'contentUrl': SITE + 'assets/photos/' + ph['fichiers'][0][0], 'name': ph['titre'], 'caption': ph['alt'], 'width': ph['fichiers'][0][1], 'height': ph['fichiers'][0][2], 'creator': {'@id': SITE + '#guru-bhai'}, 'creditText': 'Guru Bhai, autourdunemousse.fr', 'copyrightNotice': '© Gurval C., tous droits réservés', 'acquireLicensePage': SITE + 'mentions-legales.html', 'license': SITE + 'mentions-legales.html'})
+        # Sur certaines photos, c'est lui qu'on voit : on ne le dit pas auteur de l'image tant qu'on ne sait pas qui l'a prise.
+        droits = {'creditText': "Autour d'une mousse", 'copyrightNotice': "© Autour d'une mousse, tous droits réservés"} if ph.get('auteur') == 'à préciser' else {
+            'creator': {'@id': SITE + '#guru-bhai'}, 'creditText': 'Guru Bhai, autourdunemousse.fr', 'copyrightNotice': '© Gurval C., tous droits réservés'}
+        g.append({'@type': 'ImageObject', 'contentUrl': SITE + 'assets/photos/' + ph['fichiers'][0][0], 'name': ph['titre'], 'caption': ph['alt'], 'width': ph['fichiers'][0][1], 'height': ph['fichiers'][0][2], **droits, 'acquireLicensePage': SITE + 'mentions-legales.html', 'license': SITE + 'mentions-legales.html'})
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':'))
 
 
 def compose(nom, L):
     """Une page entière en français, avec les chemins et les liens de la langue demandée."""
-    p, l = PAGES[nom], LANGUES[L]
+    p, l = dict(PAGES[nom]), LANGUES[L]
+    if L == 'fr' and p.get('titre-fr'):
+        p['titre'] = p['titre-fr']
     r = '../' if l['dossier'] else ''
     fichier = '' if nom == 'index' else nom + '.html'
     url = SITE + l['dossier'] + fichier
+    p['corps'] = SEUL_FR.sub(lambda m: m[1] if L == 'fr' else '', p['corps'])
     corps = pose(nom, p['corps'], r)
     ou = [k for k in LANGUES if nom in PAGES_PAR_LANGUE.get(k, ())]
     autres = ''.join(f'<link rel="alternate" hreflang="{LANGUES[k]["lang"]}" href="{SITE}{LANGUES[k]["dossier"]}{fichier}">' for k in ou if len(ou) > 1) + (f'<link rel="alternate" hreflang="x-default" href="{SITE}{fichier}">' if len(ou) > 1 else '')
@@ -477,7 +490,7 @@ def plan():
         fichier = '' if nom == 'index' else nom + '.html'
         ou = [k for k in LANGUES if nom in PAGES_PAR_LANGUE.get(k, ())]
         vues = PIECE.findall(p['corps'])
-        noms = [x.split('|')[0].strip() for q, x in vues if q == 'photo'] + ([x.split()[0] for x in lire('cabinet.json')] if any(q == 'mur' for q, _ in vues) else [])
+        noms = [x.split('|')[0].strip() for q, x in vues if q == 'photo'] + ([x.split()[0] for x in accroches(True)] if any(q == 'mur' for q, _ in vues) else [])
         images = ''.join(f'<image:image><image:loc>{SITE}assets/photos/{PHOTOS[n]["fichiers"][0][0]}</image:loc></image:image>' for n in dict.fromkeys(noms))
         for k in ou:
             autres = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGUES[a]["lang"]}" href="{SITE}{LANGUES[a]["dossier"]}{fichier}"/>' for a in ou) if len(ou) > 1 else ''

@@ -27,7 +27,7 @@ Aucune dépendance, seulement la bibliothèque standard de Python.
 | `_atelier/moretti_fon.py` | Fabrique les lettres du fon (ɖ, ɛ, ɔ, les tons) avec celles de la Moretti (demande fonttools, brotli et skia-pathops). |
 | `styles.css`, `scripts.js`, `consentement.js`, `assets/toile.js` | Une feuille de style, les gestes de la page, la mesure d'audience, la toile qui se peint. Sur téléphone (`LEGER`), une peinture allégée, sinon Safari ferme la page. |
 
-Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}`, `{{chaine}}`, `{{r}}` (chemin vers la racine).
+Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}`, `{{chaine}}`, `{{r}}` (chemin vers la racine). Ce qui est entre `{{fr}}` et `{{/fr}}`, un `titre-fr`, ou une photo notée `fr:nom` dans `cabinet.json` n'existe que dans la version française, sans rien à traduire.
 
 ## Les langues
 

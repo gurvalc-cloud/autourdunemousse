@@ -696,5 +696,65 @@
     414
    ]
   ]
+ },
+ "allumette": {
+  "alt": "Photo en noir et blanc, Guru Bhai de profil craque une allumette dans la nuit, une bougie et un verre sur la table, une toile éclaboussée derrière lui",
+  "titre": "L'allumette",
+  "mot": "« Ah, et j'allais oublier la lumière. »",
+  "fichiers": [
+   [
+    "allumette-1400.webp",
+    1400,
+    786
+   ],
+   [
+    "allumette-700.webp",
+    700,
+    393
+   ]
+  ],
+  "annee": 2025,
+  "mois": 12,
+  "auteur": "à préciser"
+ },
+ "avec-mon-pere-a-orval": {
+  "alt": "Guru Bhai et son père en plein soleil dans une cour de pierre blonde, à Orval, un carton de bières d'Orval sur l'épaule",
+  "titre": "Avec mon père, à Orval",
+  "mot": "J'ai d'ailleurs la truite à l'anneau d'or du blason sur mon collier.",
+  "fichiers": [
+   [
+    "avec-mon-pere-a-orval-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "avec-mon-pere-a-orval-700.webp",
+    700,
+    394
+   ]
+  ],
+  "lieu": "Villers-devant-Orval",
+  "pays": "Belgique",
+  "annee": 2025,
+  "mois": 9,
+  "auteur": "à préciser"
+ },
+ "avant-la-premiere-image": {
+  "alt": "Guru Bhai assis dans un fauteuil, jambes croisées, une main devant la bouche, des toiles aux murs et une plante en pot près de la fenêtre",
+  "titre": "Avant la première image",
+  "mot": "Un fauteuil, des toiles, une plante. On attend la question.",
+  "fichiers": [
+   [
+    "avant-la-premiere-image-1400.webp",
+    1400,
+    787
+   ],
+   [
+    "avant-la-premiere-image-700.webp",
+    700,
+    394
+   ]
+  ],
+  "auteur": "à préciser"
  }
 }

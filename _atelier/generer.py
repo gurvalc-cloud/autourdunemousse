@@ -34,7 +34,7 @@ LANGUES = {
     'zh': dict(dossier='zh/', lang='zh-Hans', nom='中文', locale='zh_CN'),
     'mr': dict(dossier='mr/', lang='mr', nom='मराठी', locale='mr_IN'),
     'kok': dict(dossier='kok/', lang='kok', nom='कोंकणी', locale='kok_IN'),
-    'fon': dict(dossier='fon/', lang='fr-BJ', nom='Fɔngbè', locale='fr_BJ'),
+    'fon': dict(dossier='fon/', lang='fon', nom='Fɔngbè', locale='fon_BJ'),
 }
 
 
@@ -448,18 +448,19 @@ def compose(nom, L):
 
 
 POLICES = {
-    **{k: ['grenze-gotisch.woff2', 'grenze-400.woff2', 'moretti-du-gendarme.woff2'] for k in ('fr', 'qc', 'en', 'de', 'lb', 'fon')},
+    **{k: ['grenze-gotisch.woff2', 'grenze-400.woff2', 'moretti-du-gendarme.woff2'] for k in ('fr', 'qc', 'en', 'de', 'lb')},
+    'fon': ['livre-du-benin.woff2', 'grenze-gotisch.woff2', 'moretti-du-gendarme.woff2', 'moretti-du-gendarme-fon.woff2'],
     'mr': ['jaini-titres.woff2', 'tiro-devanagari.woff2', 'grenze-gotisch.woff2'], 'kok': ['jaini-titres.woff2', 'tiro-devanagari.woff2', 'grenze-gotisch.woff2'],
     'vi': ['grenze-gotisch.woff2', 'grenze-gotisch-vi.woff2', 'grenze-400.woff2', 'grenze-vi.woff2', 'xanh-mono.woff2'], 'zh': ['ma-shan-zheng-titres.woff2', 'grenze-gotisch.woff2'],
 }
 
 
-# La page du Bénin est en français, avec quelques mots de fongbè. Elle n'existe que pour l'accueil et la lettre.
-PARTIELLES = {'qc': None, 'fon': ('index', 'contact')}
+# Le québécois part du français, son dictionnaire ne contient que ce qui change.
+PARTIELLES = {'qc': None}
 
 
 def manques(L, noms=None):
-    """Ce qui reste à traduire. Québec et Bénin partent du français, leur dictionnaire ne contient que ce qui change."""
+    """Ce qui reste à traduire. Le québécois part du français, son dictionnaire ne contient que ce qui change."""
     if L in PARTIELLES:
         return [n for n in noms or PAGES if PARTIELLES[L] and n not in PARTIELLES[L]]
     dico, manque = DICOS[L], {}

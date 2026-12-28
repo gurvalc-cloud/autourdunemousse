@@ -24,7 +24,8 @@ Aucune dépendance, seulement la bibliothèque standard de Python.
 | `_atelier/drapeaux.py` | Drapeaux et emblèmes, leur symbole, l'arbre du lieu. |
 | `_atelier/langues/*.json` | Dictionnaires français vers chaque langue. |
 | `_atelier/polices.py` | Réduit les polices marathi, konkani et chinoise aux signes employés. À relancer quand ces textes changent (demande fonttools et brotli). |
-| `styles.css`, `scripts.js`, `consentement.js`, `assets/toile.js` | Une feuille de style, les gestes de la page, la mesure d'audience, la toile qui se peint. |
+| `_atelier/moretti_fon.py` | Fabrique les lettres du fon (ɖ, ɛ, ɔ, les tons) avec celles de la Moretti (demande fonttools, brotli et skia-pathops). |
+| `styles.css`, `scripts.js`, `consentement.js`, `assets/toile.js` | Une feuille de style, les gestes de la page, la mesure d'audience, la toile qui se peint. Sur téléphone (`LEGER`), une peinture allégée, sinon Safari ferme la page. |
 
 Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}`, `{{chaine}}`, `{{r}}` (chemin vers la racine).
 
@@ -32,7 +33,7 @@ Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, 
 
 Le français est la source. Une page n'existe dans une langue que si toutes ses phrases y sont traduites. Sinon son drapeau est grisé et mène à l'accueil de cette langue. L'ordre des drapeaux ne change jamais. Changer une phrase française demande de la retraduire partout, `manque` dit lesquelles.
 
-Le québécois et la page du Bénin partent du français, leur dictionnaire ne contient que ce qui change (`PARTIELLES` dans `generer.py`). Le luxembourgeois, le konkani et le Bénin n'ont que l'accueil et la lettre. Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
+Le québécois part du français, son dictionnaire ne contient que ce qui change (`PARTIELLES` dans `generer.py`). Le luxembourgeois, le konkani et le fon n'ont que l'accueil et la lettre. Le fon (28/12/2026) vient d'une machine, contrôlé par retraduction, à faire relire. Ses consignes pour l'IA et ses mentions légales restent en français. Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
 
 ## Sécurité
 

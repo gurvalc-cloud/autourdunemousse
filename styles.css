@@ -19,8 +19,9 @@
 @font-face{font-family:'Tiro Devanagari Marathi';src:url(assets/polices/tiro-devanagari.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 @font-face{font-family:'Mukta';src:url(assets/polices/mukta-frappe.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 @font-face{font-family:'Ma Shan Zheng';src:url(assets/polices/ma-shan-zheng-titres.woff2) format('woff2');font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
-@font-face{font-family:'Noto Serif Fon';src:url(assets/polices/noto-serif-fon.woff2) format('woff2');font-style:italic;font-display:swap}
-@font-face{font-family:'Noto Serif Fon';src:url(assets/polices/noto-serif-fon-ext.woff2) format('woff2');font-style:italic;font-display:swap;unicode-range:U+01CD-01DC,U+011A-011B,U+0186,U+0189,U+0190,U+0254,U+0256,U+025B,U+030C}
+@font-face{font-family:'Moretti du gendarme';src:url(assets/polices/moretti-du-gendarme-fon.woff2) format('woff2');font-display:swap;unicode-range:U+C1,U+CC-CD,U+D2-D3,U+DA,U+E1,U+EC-ED,U+F2-F3,U+FA,U+11A-11B,U+186,U+189,U+190,U+1CD-1D4,U+254,U+256,U+25B,U+300-301,U+30C}
+@font-face{font-family:'Livre du Bénin';src:url(assets/polices/livre-du-benin.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Livre du Bénin';src:url(assets/polices/livre-du-benin-gras.woff2) format('woff2');font-weight:700;font-display:swap}
 
 :root{
   --toile:#fdfdfb; --encre:#1b1714; --douce:#5c554e; --mine:#8b887f; --fil:#d9d6cd;
@@ -381,15 +382,16 @@ aside .note:last-child{padding-bottom:0}
   .drapeau{width:28px;height:24px}
   .drapeau svg{width:21px;height:14px}
   .voyage{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ouverture{align-items:end;padding:0 var(--marge) 5.4rem;min-height:max(100svh,41rem)}
+  .ouverture{display:flex;flex-direction:column;align-items:stretch;padding:0 var(--marge) 5.4rem;min-height:max(100svh,41rem)}
   .toile{--gauche:3;--haut:2.5;--largeur:94;--hauteur:46;bottom:auto;height:100svh}
   .toile img{left:3%;top:2.5%;width:94%;height:46%;object-position:var(--foyer-haut,50% 50%)}
-  .ouverture-texte{max-width:none;padding-top:calc(50.5svh + 7.4rem)}
+  .ouverture-texte{max-width:none}
   .ouverture h1{font-size:clamp(3.2rem,15.6vw,5.4rem);margin-bottom:.8rem}
   .ouverture .sous-titre{font-size:1.16rem;margin-bottom:1rem}
   .ouverture .frappe{font-size:.84rem;max-width:none}
   .ouverture .actions{max-width:none}
-  .legende-toile{left:var(--marge);right:var(--marge);top:calc(50.5svh);bottom:auto;font-size:.74rem}
+  /* la légende prend sa place dans la page : si sa phrase s'allonge, le titre descend, ils ne se touchent jamais */
+  .legende-toile{order:-1;position:relative;inset:auto;margin:50.5svh 0 2.9rem;min-height:3.6rem;font-size:.74rem}
   .legende-toile [data-phase]{display:none}
   .actions{margin-top:1.1rem}
   .duo,.duo.inverse,.feuillet{grid-template-columns:minmax(0,1fr)}
@@ -420,6 +422,10 @@ aside .note:last-child{padding-bottom:0}
 :root:lang(vi){--frappe:'Xanh Mono','Courier New',monospace}
 :root:lang(mr),:root:lang(kok){--titre:'Grenze Gotisch','Jaini','Kohinoor Devanagari','Nirmala UI',serif;--texte:'Grenze','Tiro Devanagari Marathi','Kohinoor Devanagari','Nirmala UI',serif;--frappe:'Moretti du gendarme','Touches manquantes','Mukta','Kohinoor Devanagari','Nirmala UI',monospace}
 :root:lang(zh){--titre:'Grenze Gotisch','Ma Shan Zheng','Kaiti SC','STKaiti','KaiTi',serif;--texte:'Grenze','Songti SC','STSong','Noto Serif SC','Noto Serif CJK SC','SimSun',serif;--frappe:'Moretti du gendarme','Touches manquantes','STFangsong','FangSong','Songti SC','Noto Serif CJK SC',serif;line-break:strict}
+:root:lang(fon){--titre:'Livre du Bénin','Gentium Plus','Noto Serif',Georgia,serif;--texte:'Livre du Bénin','Gentium Plus','Noto Serif',Georgia,serif}
+:where(:root:lang(fon)) :is(h1,h2,h3,.grand){font-weight:700;line-height:1.14}
+:root:lang(fon) :is(.ouverture h1,.enseigne,.pied strong){font-family:'Grenze Gotisch',Georgia,serif;font-weight:500}
+:where(:root:lang(fon)) body{font-size:clamp(1.08rem,.98rem + .38vw,1.26rem);line-height:1.62}
 :where(:root:lang(vi)) :is(h1,h2,h3){line-height:1.16}
 :where(:root:lang(mr),:root:lang(kok)) :is(h1,h2,h3){line-height:1.24;letter-spacing:0}
 :where(:root:lang(zh)) :is(h1,h2,h3){line-height:1.2;letter-spacing:.02em}
@@ -431,5 +437,4 @@ aside .note:last-child{padding-bottom:0}
 :where(:root:lang(zh)) :is(em,cite){font-style:normal}
 :where(:root:lang(zh)) em{text-emphasis:dot;text-emphasis-position:under right}
 :where(:root:lang(zh)) .grand{max-width:26ch}
-[lang=fon]{font-family:'Noto Serif Fon',Georgia,serif;font-size:.86em;color:var(--rouge)}
 @media print{.rouleau,.verre,.legende-toile,.consentement,.entete nav{display:none}}

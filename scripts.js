@@ -31,7 +31,7 @@
 
   /* L'heure du visiteur, face à celle du comptoir. */
   tous('[data-heure]').forEach(function (t) {
-    function dit() { var s = new Intl.DateTimeFormat(langue === 'lb' ? 'de' : langue, { hour: 'numeric', minute: '2-digit' }).format(new Date()); t.textContent = /^fr/.test(langue) ? s.replace(':', '\u00a0h\u00a0') : s; }
+    function dit() { var s = new Intl.DateTimeFormat({ lb: 'de', fon: 'fr' }[langue] || langue, { hour: 'numeric', minute: '2-digit' }).format(new Date()); t.textContent = /^fr/.test(langue) ? s.replace(':', '\u00a0h\u00a0') : s; }
     dit(); setInterval(dit, 20000); t.closest('[hidden]') && (t.closest('[hidden]').hidden = false);
   });
 

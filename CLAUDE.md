@@ -40,6 +40,7 @@ Le québécois part du français, son dictionnaire ne contient que ce qui change
 - La politique de sécurité (CSP) est dans chaque page, constante `POLITIQUE` de `generer.py`. Tout nouveau service extérieur doit y être ajouté, sinon le navigateur le refuse. Un script écrit dans la page doit y avoir son empreinte.
 - Google Analytics ne se charge qu'après accord, YouTube qu'après un clic. Polices, scripts et images sont servis par le site.
 - Photos : jamais de position GPS ni d'appareil. L'auteur et les droits sont écrits dans le fichier (XMP).
+- `googlec93e8714d8d66e27.html` prouve à Google Search Console que le site est à nous. Ne pas le retirer.
 - `robots.txt` et `.well-known/tdmrep.json` refusent l'entraînement des IA. Les moteurs de recherche et la lecture à la demande restent permis.
 - `_config.yml` tient hors ligne les fichiers de travail.
 

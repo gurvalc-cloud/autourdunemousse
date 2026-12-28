@@ -444,7 +444,7 @@ def compose(nom, L):
     polices = ''.join(f'<link rel="preload" href="{r}assets/polices/{f}" as="font" type="font/woff2" crossorigin>' for f in POLICES[L])
     actif = lambda n: ' aria-current="page"' if n == nom else ''
     entete = (f'<header class="entete"><a class="enseigne" href="{"./" if nom != "index" else "#haut"}" translate="no">Autour d\'une mousse</a><nav aria-label="Pages principales">'
-              f'<a href="index.html#la-quete">La quête</a><a href="le-script.html"{actif("le-script")}>Le script</a><a href="cabinet.html"{actif("cabinet")}>Le cabinet</a><a href="constitution.html"{actif("constitution")}>La Constitution</a></nav></header>')
+              f'<a href="{"" if nom == "index" else "index.html"}#la-quete">La quête</a><a href="le-script.html"{actif("le-script")}>Le script</a><a href="cabinet.html"{actif("cabinet")}>Le cabinet</a><a href="constitution.html"{actif("constitution")}>La Constitution</a></nav></header>')
     return (f'<!DOCTYPE html>\n<html lang="{l["lang"]}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<meta http-equiv="Content-Security-Policy" content="{POLITIQUE}">\n<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="{SITE}mentions-legales.html#droits">\n'
             f'<title>{p["titre"]}</title>\n<meta name="description" content="{e(p["description"])}">\n{robots}<link rel="canonical" href="{url}">\n{autres}\n'

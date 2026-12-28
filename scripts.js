@@ -43,7 +43,7 @@
     boutons.forEach(function (b) {
       b.addEventListener('click', function () {
         var o = b.dataset.ordre, L = un_a_un.slice();
-        L.sort(o === 'episode' ? function (a, c) { return a.dataset.rang - c.dataset.rang; } : o === 'epoque' ? function (a, c) { return c.dataset.age - a.dataset.age; } : null);
+        L.sort(o === 'episode' ? function (a, c) { return a.dataset.rang - c.dataset.rang; } : o === 'epoque' ? function (a, c) { return c.dataset.age - a.dataset.age; } : function () { return 0; });
         if (o === 'souvenir') for (var i = L.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, x = L[i]; L[i] = L[j]; L[j] = x; }
         var avant = un_a_un.map(function (n) { return n.getBoundingClientRect().top; });
         L.forEach(function (n) { quete.appendChild(n); });

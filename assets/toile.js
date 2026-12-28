@@ -7,6 +7,16 @@
   'use strict';
 
   var CALME = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Téléphones et tablettes. Safari y ferme la page quand la peinture demande trop : une seule petite toile, aucun motif, et l'image finit le travail. */
+  var LEGER = matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 820px)').matches;
+  /* Si le navigateur a dû fermer la page pendant la peinture, on le sait au rechargement et l'image s'affiche déjà peinte. */
+  var CHUTE = false;
+  try {
+    CHUTE = sessionStorage.getItem('adm-peint') !== null; sessionStorage.setItem('adm-peint', '1');
+    var quitte = function () { if (!CHUTE) sessionStorage.removeItem('adm-peint'); };
+    addEventListener('pagehide', quitte); document.addEventListener('visibilitychange', function () { if (document.hidden) quitte(); else sessionStorage.setItem('adm-peint', '1'); });
+    addEventListener('pageshow', function (e) { if (e.persisted) sessionStorage.setItem('adm-peint', '1'); });
+  } catch (e) {}
   var ENCRE = '27,23,20', MINE = '74,86,104';
   /* Les mots des quatre temps viennent de la page, donc de sa langue. */
   var porte = document.querySelector('[data-phases]'), TEMPS = (porte ? porte.dataset.phases : '|||').split('|');
@@ -98,6 +108,13 @@
     return { ox: ox, oy: oy, e: e, lw: lw, lh: lh, net: net, motif: c.createPattern(net, 'no-repeat'), taches: motifs };
   }
 
+  /* Sur téléphone, seulement le cadrage et une petite photo floue. */
+  function cadre(img, R, foyer) {
+    var iw = img.naturalWidth, ih = img.naturalHeight, e = Math.max(R.l / iw, R.h / ih), lw = iw * e, lh = ih * e;
+    var petit = feuille(54, 54 * lh / lw), p = petit.getContext('2d'); p.imageSmoothingQuality = 'high'; p.drawImage(img, 0, 0, petit.width, petit.height);
+    return { ox: R.x - (lw - R.l) * foyer[0], oy: R.y - (lh - R.h) * foyer[1], lw: lw, lh: lh, petit: petit };
+  }
+
   /* Le cœur de l'œuvre : la photo nette au centre, fondue vers les bords où la peinture reste. */
   function coeur(net, R) {
     var m = feuille(48, 32), k = m.getContext('2d'), s = feuille(net.width, net.height), q = s.getContext('2d');
@@ -129,7 +146,7 @@
     this.n = 0; this.tour = 0; this.enVue = true; this.pause = false; this.mem = {};
   }
   Toile.prototype.mesure = function () {
-    var l = this.b.clientWidth, h = this.b.clientHeight, d = Math.min(window.devicePixelRatio || 1, l > 900 ? 1.5 : 2), s = getComputedStyle(this.b), v = function (n) { return parseFloat(s.getPropertyValue(n)) / 100; };
+    var l = this.b.clientWidth, h = this.b.clientHeight, d = Math.min(window.devicePixelRatio || 1, 1.5), s = getComputedStyle(this.b), v = function (n) { return parseFloat(s.getPropertyValue(n)) / 100; };
     this.L = l; this.H = h;
     [this.ce, this.cc].forEach(function (c) { c.width = l * d; c.height = h * d; });
     [this.e, this.c].forEach(function (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.lineCap = 'round'; c.lineJoin = 'round'; });
@@ -141,8 +158,9 @@
     if (this.mem[o.nom]) return this.mem[o.nom];
     return (this.mem[o.nom] = Promise.all([
       new Promise(function (ok, non) {
-        var im = i === 0 ? T.img : new Image();
-        if (i !== 0) { im.decoding = 'async'; im.srcset = o.srcset; im.sizes = T.img.sizes; im.src = o.src; }
+        var im = i === 0 && !LEGER ? T.img : new Image();
+        if (LEGER) im.src = o.src.replace('-1800.', '-1000.');
+        else if (i !== 0) { im.decoding = 'async'; im.srcset = o.srcset; im.sizes = T.img.sizes; im.src = o.src; }
         if (im.complete && im.naturalWidth) ok(im); else { im.onload = function () { ok(im); }; im.onerror = non; }
       }),
       fetch(o.traits).then(function (r) { return r.json(); }).catch(function () { return null; })
@@ -151,7 +169,7 @@
   /* Écrit la partition d'une œuvre : le trait, le tracé, puis la couleur. */
   Toile.prototype.compose = function (i, img, tr) {
     var T = this, o = this.O[i], R = this.R, e = this.e, c = this.c, d = this.d, r = alea(o.graine || 7 + i * 13), P = new Partition();
-    var foyer = this.L > 900 ? o.foyer : (o.foyerHaut || o.foyer), m = palette(c, img, R, foyer, this.cc.width, this.cc.height), E = m.lw;
+    var foyer = this.L > 900 ? o.foyer : (o.foyerHaut || o.foyer), m = LEGER ? cadre(img, R, foyer) : palette(c, img, R, foyer, this.cc.width, this.cc.height), E = m.lw;
     var X = function (u) { return m.ox + u * E; }, Y = function (v) { return m.oy + v * m.lh; };
     P.dit = [];
 
@@ -202,6 +220,22 @@
     /* 3. L'œuvre : les grandes taches, les reprises, puis la photo qui affleure. */
     var t2 = t1 + duree * .74, G = gestes(r, R), lent = .5;
     P.dit.push([t2 + .2, TEMPS[2]]);
+    if (LEGER) {
+      /* les coups de pinceau découpent une forme, la photo floue la remplit, puis l'image nette affleure par-dessus */
+      var tout = G.fond.map(function (k, j) { return [k, t2 + j * .26, lent]; }).concat(G.reprises.map(function (k, j) { return [k, t2 + G.fond.length * .26 - .5 + j * .05, .3]; }));
+      var fin = tout[tout.length - 1][1] + .3, forme = feuille(this.L, this.H), f = forme.getContext('2d'), noir = function () { return '#000'; };
+      f.lineCap = f.lineJoin = 'round'; f.scale(1 / d, 1 / d); c.imageSmoothingQuality = 'high';
+      P.ajoute(t2, fin - t2, function (p0, p1) {
+        var a = t2 + p0 * (fin - t2), b = t2 + p1 * (fin - t2);
+        tout.forEach(function (x) { var u = Math.max(0, Math.min(1, (a - x[1]) / x[2])), v = Math.max(0, Math.min(1, (b - x[1]) / x[2])); if (v > u) peindre(f, x[0], u, v, noir); });
+        c.globalCompositeOperation = 'copy'; c.drawImage(forme, 0, 0, T.cc.width, T.cc.height);
+        c.globalCompositeOperation = 'source-in'; c.drawImage(m.petit, m.ox, m.oy, m.lw, m.lh);
+        c.globalCompositeOperation = 'source-over';
+      });
+      P.ajoute(fin - .5, .1, function () { T.montre(o); });
+      P.ajoute(fin + 1.7, .1, function (a, b) { if (b >= 1) { T.c.clearRect(0, 0, T.cc.width, T.cc.height); forme.width = forme.height = m.petit.width = 1; } });
+      return P;
+    }
     G.fond.forEach(function (k, j) { P.ajoute(t2 + j * .3, lent, function (a, b) { peindre(c, k, adouci(a), adouci(b), function (x) { return m.taches[x.k]; }); }); });
     var t3 = t2 + G.fond.length * .3;
     G.reprises.forEach(function (k, j) { P.ajoute(t3 - .5 + j * .085, .36, function (a, b) { peindre(c, k, a, b, function (x) { return x.k ? m.motif : m.taches[x.k + 1]; }); }); });
@@ -212,8 +246,16 @@
     });
     return P;
   };
+  /* Sur téléphone, l'image de la page prend la place de la peinture, avec ses bords au pinceau (feuille de style). */
+  Toile.prototype.montre = function (o) {
+    if (this.vue === o.nom && this.b.classList.contains('posee')) return;
+    this.img.style.transition = ''; this.vue = o.nom; this.img.srcset = o.srcset; this.img.src = o.src;
+    this.img.style.objectPosition = (this.L > 900 ? o.foyer : (o.foyerHaut || o.foyer)).map(function (x) { return x * 100 + '%'; }).join(' ');
+    this.b.classList.add('posee');
+  };
   /* Efface comme on essuie un tableau : de larges passages, et un souvenir qui reste. */
   Toile.prototype.gomme = function () {
+    this.img.style.transition = 'opacity .9s'; this.b.classList.remove('posee');
     var T = this, R = this.R, r = alea(this.tour * 31 + 5), P = new Partition(), n = 5, h = this.cc.height / n, i;
     P.dit = [[0, TEMPS[3]]];
     for (i = 0; i < n; i++) (function (i) {
@@ -247,14 +289,16 @@
     return this.charge(i).then(function (x) {
       if (T.jeton !== jeton) return;
       T.b.dispatchEvent(new CustomEvent('oeuvre', { detail: T.O[i] }));
-      T.b.classList.add('vivante'); T.derniere = T.compose(i, x[0], x[1]);
+      T.b.classList.add('vivante');
+      if (vite && LEGER) { T.P = null; T.montre(T.O[i]); T.dit(''); return true; }
+      T.derniere = T.compose(i, x[0], x[1]);
       if (vite) { T.derniere.finit(); T.P = null; T.dit(''); return true; }
       return T.joue(T.derniere);
     });
   };
   Toile.prototype.suivante = function () {
     var T = this, i = (this.n + 1) % this.O.length; this.tour++;
-    this.charge(i);
+    this.charge(i).catch(function () {});
     return this.joue(this.gomme()).then(function (fini) { if (fini) return T.ouvre(i); });
   };
 
@@ -281,7 +325,7 @@
 
   function grande() {
     var b = document.querySelector('[data-toile]'), src = document.getElementById('oeuvres');
-    if (!b || !src || !b.querySelector('.toile-encre').getContext) return;
+    if (!b || !src || CHUTE || !b.querySelector('.toile-encre').getContext) return;
     var O = JSON.parse(src.textContent), T = new Toile(b, O), touche = document.querySelector('[data-effacer]'), dit = document.querySelector('[data-phase]'), leg = document.querySelector('[data-legende]');
     var calme = function () { return CALME.matches; }, repos = 0, suite;
     function garde(i) { try { localStorage.setItem('adm-oeuvre', i); } catch (e) {} }
@@ -294,7 +338,7 @@
       var a = document.createElement('a'); a.href = o.lien; a.textContent = o.phrase; leg.appendChild(a);
     });
     function enchaine() {
-      clearTimeout(suite); if (calme() || repos >= 2) return;
+      clearTimeout(suite); if (calme() || LEGER || repos >= 2) return;
       suite = setTimeout(function () { if (!T.enVue || T.pause || document.hidden) return enchaine(); repos++; T.suivante().then(function (ok) { if (ok) { garde(T.n); enchaine(); } }); }, 16000);
     }
     T.mesure();
@@ -303,7 +347,7 @@
       touche.hidden = false;
       touche.addEventListener('click', function () {
         clearTimeout(suite); repos = 0;
-        if (calme()) { T.e.clearRect(0, 0, T.ce.width, T.ce.height); T.c.clearRect(0, 0, T.cc.width, T.cc.height); T.ouvre((T.n + 1) % O.length, true).then(function () { garde(T.n); }); return; }
+        if (calme()) { b.classList.remove('posee'); T.e.clearRect(0, 0, T.ce.width, T.ce.height); T.c.clearRect(0, 0, T.cc.width, T.cc.height); T.ouvre((T.n + 1) % O.length, true).then(function () { garde(T.n); }); return; }
         T.suivante().then(function (ok) { if (ok) { garde(T.n); enchaine(); } });
       });
     }
@@ -321,7 +365,7 @@
 
   function photos() {
     var F = [].slice.call(document.querySelectorAll('.peinte'));
-    if (!F.length || CALME.matches || !('IntersectionObserver' in window)) return;
+    if (!F.length || LEGER || CHUTE || CALME.matches || !('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('se-peint');
     var o = new IntersectionObserver(function (x) {
       x.forEach(function (y) {

@@ -221,19 +221,26 @@
     var t2 = t1 + duree * .74, G = gestes(r, R), lent = .5;
     P.dit.push([t2 + .2, TEMPS[2]]);
     if (LEGER) {
-      /* les coups de pinceau découpent une forme, la photo floue la remplit, puis l'image nette affleure par-dessus */
-      var tout = G.fond.map(function (k, j) { return [k, t2 + j * .26, lent]; }).concat(G.reprises.map(function (k, j) { return [k, t2 + G.fond.length * .26 - .5 + j * .05, .3]; }));
-      var fin = tout[tout.length - 1][1] + .3, forme = feuille(this.L, this.H), f = forme.getContext('2d'), noir = function () { return '#000'; };
-      f.lineCap = f.lineJoin = 'round'; f.scale(1 / d, 1 / d); c.imageSmoothingQuality = 'high';
+      /* Trois temps sans rupture. De grands coups posent la photo floue, de petites touches y mettent la photo nette, puis l'image de la page affleure lentement. */
+      var l = this.L, h = this.H, encre = function () { return '#000'; }, brosse = function () { var x = feuille(l, h).getContext('2d'); x.lineCap = x.lineJoin = 'round'; x.scale(1 / d, 1 / d); return x; };
+      var F1 = brosse(), F2 = brosse(), M = feuille(l, h).getContext('2d'), N = feuille(l, h);
+      N.getContext('2d').imageSmoothingQuality = c.imageSmoothingQuality = 'high'; N.getContext('2d').drawImage(img, m.ox / d, m.oy / d, m.lw / d, m.lh / d);
+      var t3l = t2 + G.fond.length * .28 - .3, fond = G.fond.map(function (k, j) { return [k, t2 + j * .28, .55]; }), touches = G.reprises.map(function (k, j) { return [k, t3l + j * .085, .45]; });
+      var fin = t3l + touches.length * .085 + .4, passe = function (f, L, a, b) {
+        L.forEach(function (x) { var u = Math.max(0, Math.min(1, (a - x[1]) / x[2])), v = Math.max(0, Math.min(1, (b - x[1]) / x[2])); if (v > u) peindre(f, x[0], adouci(u), adouci(v), encre); });
+      };
+      this.prepare(o);
       P.ajoute(t2, fin - t2, function (p0, p1) {
-        var a = t2 + p0 * (fin - t2), b = t2 + p1 * (fin - t2);
-        tout.forEach(function (x) { var u = Math.max(0, Math.min(1, (a - x[1]) / x[2])), v = Math.max(0, Math.min(1, (b - x[1]) / x[2])); if (v > u) peindre(f, x[0], u, v, noir); });
-        c.globalCompositeOperation = 'copy'; c.drawImage(forme, 0, 0, T.cc.width, T.cc.height);
+        var a = t2 + p0 * (fin - t2), b = t2 + p1 * (fin - t2), W = T.cc.width, H = T.cc.height;
+        passe(F1, fond, a, b); passe(F2, touches, a, b);
+        c.globalCompositeOperation = 'copy'; c.drawImage(F1.canvas, 0, 0, W, H);
         c.globalCompositeOperation = 'source-in'; c.drawImage(m.petit, m.ox, m.oy, m.lw, m.lh);
         c.globalCompositeOperation = 'source-over';
+        M.globalCompositeOperation = 'copy'; M.drawImage(F2.canvas, 0, 0); M.globalCompositeOperation = 'source-in'; M.drawImage(N, 0, 0);
+        c.drawImage(M.canvas, 0, 0, W, H);
       });
-      P.ajoute(fin - .5, .1, function () { T.montre(o); });
-      P.ajoute(fin + 1.7, .1, function (a, b) { if (b >= 1) { T.c.clearRect(0, 0, T.cc.width, T.cc.height); forme.width = forme.height = m.petit.width = 1; } });
+      P.ajoute(fin - .7, .1, function () { T.montre(o); });
+      P.ajoute(fin + .1, .1, function (a, b) { if (b >= 1) [F1.canvas, F2.canvas, M.canvas, N, m.petit].forEach(function (x) { x.width = x.height = 1; }); });
       return P;
     }
     G.fond.forEach(function (k, j) { P.ajoute(t2 + j * .3, lent, function (a, b) { peindre(c, k, adouci(a), adouci(b), function (x) { return m.taches[x.k]; }); }); });
@@ -246,16 +253,19 @@
     });
     return P;
   };
-  /* Sur téléphone, l'image de la page prend la place de la peinture, avec ses bords au pinceau (feuille de style). */
-  Toile.prototype.montre = function (o) {
-    if (this.vue === o.nom && this.b.classList.contains('posee')) return;
-    this.img.style.transition = ''; this.vue = o.nom; this.img.srcset = o.srcset; this.img.src = o.src;
+  /* Sur téléphone, l'image de la page finit la peinture, avec ses bords au pinceau (feuille de style). On la charge en avance, pour qu'elle monte en fondu et n'arrive pas d'un coup. */
+  Toile.prototype.prepare = function (o) {
+    if (this.vue === o.nom) return;
+    this.vue = o.nom; this.img.srcset = o.srcset; this.img.src = o.src;
     this.img.style.objectPosition = (this.L > 900 ? o.foyer : (o.foyerHaut || o.foyer)).map(function (x) { return x * 100 + '%'; }).join(' ');
-    this.b.classList.add('posee');
+  };
+  Toile.prototype.montre = function (o) {
+    var T = this, jeton = this.jeton, va = function () { if (T.jeton === jeton && !T.efface) { T.img.style.transition = ''; T.b.classList.add('posee'); } };
+    this.prepare(o); if (this.img.decode) this.img.decode().then(va, va); else va();
   };
   /* Efface comme on essuie un tableau : de larges passages, et un souvenir qui reste. */
   Toile.prototype.gomme = function () {
-    this.img.style.transition = 'opacity .9s'; this.b.classList.remove('posee');
+    this.efface = true; this.img.style.transition = 'opacity .9s'; this.b.classList.remove('posee');
     var T = this, R = this.R, r = alea(this.tour * 31 + 5), P = new Partition(), n = 5, h = this.cc.height / n, i;
     P.dit = [[0, TEMPS[3]]];
     for (i = 0; i < n; i++) (function (i) {
@@ -285,7 +295,7 @@
     });
   };
   Toile.prototype.ouvre = function (i, vite) {
-    var T = this, jeton = (this.jeton = {}); this.n = i;
+    var T = this, jeton = (this.jeton = {}); this.n = i; this.efface = false;
     return this.charge(i).then(function (x) {
       if (T.jeton !== jeton) return;
       T.b.dispatchEvent(new CustomEvent('oeuvre', { detail: T.O[i] }));

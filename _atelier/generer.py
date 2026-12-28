@@ -443,7 +443,7 @@ def compose(nom, L):
     robots = '<meta name="robots" content="noindex">' if p.get('cache') else ''
     polices = ''.join(f'<link rel="preload" href="{r}assets/polices/{f}" as="font" type="font/woff2" crossorigin>' for f in POLICES[L])
     actif = lambda n: ' aria-current="page"' if n == nom else ''
-    entete = (f'<header class="entete" id="haut"><a class="enseigne" href="{"./" if nom != "index" else "#haut"}" translate="no">Autour d\'une mousse</a><nav aria-label="Pages principales">'
+    entete = (f'<header class="entete"><a class="enseigne" href="{"./" if nom != "index" else "#haut"}" translate="no">Autour d\'une mousse</a><nav aria-label="Pages principales">'
               f'<a href="index.html#la-quete">La quête</a><a href="le-script.html"{actif("le-script")}>Le script</a><a href="cabinet.html"{actif("cabinet")}>Le cabinet</a><a href="constitution.html"{actif("constitution")}>La Constitution</a></nav></header>')
     return (f'<!DOCTYPE html>\n<html lang="{l["lang"]}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<meta http-equiv="Content-Security-Policy" content="{POLITIQUE}">\n<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="{SITE}mentions-legales.html#droits">\n'
@@ -454,7 +454,7 @@ def compose(nom, L):
             f'<meta name="theme-color" content="#fdfdfb"><link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon.webp" type="image/webp" sizes="any"><link rel="apple-touch-icon" href="{r}assets/icone-180.png">\n'
             f'{polices}\n<link rel="stylesheet" href="{r}styles.css?v={empreinte("styles.css")}">\n'
             f'<script>{ANIME}</script>\n'
-            f'<script type="application/ld+json">{donnees_structurees(nom, p, url, L)}</script>\n</head>\n<body class="{p.get("classe", "")}">\n'
+            f'<script type="application/ld+json">{donnees_structurees(nom, p, url, L)}</script>\n</head>\n<body id="haut" class="{p.get("classe", "")}">\n'
             f'<a class="saut" href="#contenu">Aller au texte</a>\n{entete}\n{langues(nom, L)}\n<main id="contenu">\n{corps.strip()}\n</main>\n{pied(nom, L, r)}\n{rouleau(nom)}\n{verre()}\n'
             f'<script src="{r}scripts.js?v={empreinte("scripts.js")}" defer></script>\n' + (f'<script src="{r}assets/toile.js?v={empreinte("assets/toile.js")}" defer></script>\n' if peint else '')
             + f'<script src="{r}consentement.js?v={empreinte("consentement.js")}" defer></script>\n</body>\n</html>\n')

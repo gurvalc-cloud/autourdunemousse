@@ -12,15 +12,18 @@
     tous('.dessin').forEach(function (d) { vue.observe(d); });
   }
 
-  /* Le verre se vide avec la lecture, et se remplit en remontant. */
+  /* Le verre se vide avec la lecture, et se remplit en remontant. La barre du haut prend un fond dès qu'on descend. */
   var verre = un('[data-verre]'), attend = false;
   function niveau() {
     attend = false;
+    html.classList.toggle('en-haut', scrollY < 8);
+    html.classList.toggle('passe', scrollY > innerHeight * .7);
+    if (!verre) return;
     var h = html.scrollHeight - innerHeight, p = h > 0 ? Math.min(1, scrollY / h) : 0;
     verre.style.setProperty('--reste', (1 - p * .97).toFixed(3));
     verre.classList.toggle('la', scrollY > innerHeight * .7);
   }
-  if (verre) { addEventListener('scroll', function () { if (!attend) { attend = true; requestAnimationFrame(niveau); } }, { passive: true }); addEventListener('resize', niveau); niveau(); }
+  addEventListener('scroll', function () { if (!attend) { attend = true; requestAnimationFrame(niveau); } }, { passive: true }); addEventListener('resize', niveau); niveau();
 
   /* Le rouleau se referme quand on choisit, quand on clique ailleurs, ou avec Échap. */
   var rouleau = un('[data-rouleau]');

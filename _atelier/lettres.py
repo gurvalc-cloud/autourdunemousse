@@ -5,6 +5,7 @@ Le lecteur remplit les blancs dans la page, dans son mail, ou laisse une IA lui 
 - Chaque lettre part de ce que sa page vient de raconter.
 - Pas de phrase coupée en deux par un deux-points, pas de tiret cadratin.
 - L'objet nomme la page, pour savoir d'où vient la personne.
+- Jamais de « je m'appelle ». On entre par une scène, le nom arrive au bas de la lettre, comme une signature.
 
 Les textes sont en français. Les autres langues passent par les dictionnaires de _atelier/langues/, comme le reste du site.
 Les adresses de mail et d'IA sont calculées après la traduction, à partir de la lettre telle qu'elle s'affiche.
@@ -16,57 +17,63 @@ ADRESSE = 'c@gurval.com'
 IA = [('chatgpt', 'ChatGPT', 'https://chatgpt.com/?q='), ('claude', 'Claude', 'https://claude.ai/new?q='), ('mistral', 'Mistral', 'https://chat.mistral.ai/chat?q=')]
 
 HISTOIRE = ("Une histoire, autour d'une mousse", [
-    "Je m'appelle [ton nom], j'arrive de [d'où tu viens].",
+    "Il est deux heures du matin et la porte est encore ouverte. J'arrive de [d'où tu viens].",
     "Ce soir je bois [ton verre], et voici l'histoire que je tiens de [qui te l'a racontée].",
     "[l'histoire, comme elle vient]",
     "Elle m'a laissé une question. [ta question]",
     "Si je devais la transmettre, ce serait à [un prénom, un visage].",
     "Maintenant qu'elle est écrite, qu'est-ce qu'on en fait ? [ton idée, ou rien]",
-    "Lecture faite, je persiste et je signe. [ta signature]"])
+    "Lecture faite, je persiste et je signe. [ton nom]"])
 
 LETTRES = {
     'index': HISTOIRE,
     'contact': HISTOIRE,
     'episode-i': ("J'ai pris place, épisode I", [
         "J'ai pris place ce soir à votre table.",
-        "Je m'appelle [ton nom], et je bois [ton verre].",
+        "Devant moi, [ton verre].",
         "Le voyage qui m'a appris à boire lentement, c'est [un lieu, une année].",
         "Pour un prochain soir, voici ma question. [ta question]",
-        "Et la personne qu'il faudrait asseoir en face de vous, c'est [un nom, un métier]."]),
+        "Et la personne qu'il faudrait asseoir en face de vous, c'est [un nom, un métier].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
     'episode-ii': ("Ma réponse à l'épisode II", [
         "Vous demandez ce que je vais faire de ce que la vie m'a donné.",
-        "Je m'appelle [ton nom]. J'ai reçu [un don, un hasard, une épreuve].",
+        "J'ai reçu [un don, un hasard, une épreuve].",
         "J'en ai déjà fait [ce que c'est devenu].",
         "Ce qui fermente encore, c'est [ce qui n'est pas fini].",
-        "Mes quatre éléments à moi sont [un, deux, trois, quatre]."]),
+        "Mes quatre éléments à moi sont [un, deux, trois, quatre].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
     'episode-iii': ("Ce que je transmets, épisode III", [
-        "Je m'appelle [ton nom], et mon territoire est [un lieu].",
+        "La terre sous mes chaussures est celle de [un lieu].",
         "J'y ai reçu [un geste, un mot, un goût]. Je le tiens de [une personne].",
         "Je l'ai transformé en [ce que tu en as fait].",
         "J'aimerais le transmettre à [un prénom, un visage].",
-        "Et dans mon verre, on trouverait aussi [l'ingrédient que personne n'attend]."]),
+        "Et dans mon verre, on trouverait aussi [l'ingrédient que personne n'attend].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
     'episode-iv': ("La deuxième vie d'un objet, épisode IV", [
-        "Je m'appelle [ton nom]. Chez moi, un objet a changé de métier.",
+        "Chez moi, un objet a changé de métier.",
         "C'est [l'objet]. Avant, il servait à [sa première vie].",
         "Aujourd'hui, il sert à [sa deuxième vie].",
-        "Je n'ai jamais pu jeter [ce que tu gardes], parce que [la raison]."]),
+        "Je n'ai jamais pu jeter [ce que tu gardes], parce que [la raison].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
     'le-script': ("Un feuillet de plus", [
-        "Je m'appelle [ton nom], et j'ajoute un feuillet au script.",
+        "J'ajoute un feuillet au script.",
         "La scène se passe à [un lieu, le jour ou la nuit].",
         "Il y a [qui est là], et sur la table [ce qu'on boit].",
         "Quelqu'un dit enfin [la phrase].",
-        "Après cela, plus rien n'est pareil, parce que [la raison]."]),
+        "Après cela, plus rien n'est pareil, parce que [la raison].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
     'cabinet': ("Une photo pour le cabinet", [
-        "Je m'appelle [ton nom]. Voici une photo pour le cabinet, je la joins à ce mail.",
+        "Il restait un clou. Voici une photo, je la joins à ce mail.",
         "Elle a été prise à [un lieu], en [une année].",
         "On y voit [ce qu'on voit]. On n'y voit pas [ce qu'il faut savoir].",
         "Vous pouvez la montrer sur le site [oui ou non], signée [le nom à écrire dessous]."]),
     'constitution': ('Je prends place à la table', [
-        "Je m'appelle [ton nom], j'habite [un lieu], et je prends place.",
+        "J'arrive de [un lieu], et je prends place.",
         "À cette table, je serai plutôt [auditeur, houblonneur, brasseur ou maître émulateur].",
         "Je peux donner [un savoir, un lieu, un peu de temps].",
         "J'aimerais apprendre [quoi].",
-        "D'ici 2033, j'aimerais que nous ayons fait [une chose, pas une idée]."]),
+        "D'ici 2033, j'aimerais que nous ayons fait [une chose, pas une idée].",
+        "Lecture faite, je persiste et je signe. [ton nom]"]),
 }
 
 CONSIGNE = """Aide-moi à écrire une lettre à Guru Bhai et Hale, qui tiennent le podcast Autour d'une mousse.

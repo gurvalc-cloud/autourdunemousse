@@ -134,13 +134,12 @@
 "INT. LE COMPTOIR. À TOI.": "BANNEN. D'THEEK. ELO DU.",
 "La lettre est déjà commencée. Il n'y manque que toi.": "De Bréif ass schonn ugefaangen. Et feelt nëmmen du.",
 "Une histoire, autour d'une mousse": "Eng Geschicht, ronderëm e Béier",
-"Je m'appelle [ton nom], j'arrive de [d'où tu viens].": "Ech heeschen [däin Numm], ech komme vu [wou s de hierkënns].",
 "Ce soir je bois [ton verre], et voici l'histoire que je tiens de [qui te l'a racontée].": "Den Owend drénken ech [däi Glas], an hei ass d'Geschicht, déi ech hu vu [wien se dir erzielt huet].",
 "[l'histoire, comme elle vient]": "[d'Geschicht, wéi se kënnt]",
 "Elle m'a laissé une question. [ta question]": "Si huet mir eng Fro gelooss. [deng Fro]",
 "Si je devais la transmettre, ce serait à [un prénom, un visage].": "Wann ech se misst weiderginn, da wier et un [e Virnumm, e Gesiicht].",
 "Maintenant qu'elle est écrite, qu'est-ce qu'on en fait ? [ton idée, ou rien]": "Elo, wou se opgeschriwwen ass, wat maache mir domat? [deng Iddi, oder näischt]",
-"Lecture faite, je persiste et je signe. [ta signature]": "Gelies, ech bleiwen dobäi an ënnerschreiwen. [deng Ënnerschrëft]",
+"Lecture faite, je persiste et je signe. [ton nom]": "Gelies, ech bleiwen dobäi an ënnerschreiwen. [däin Numm]",
 "Envoyer la lettre par mail": "De Bréif per Mail schécken",
 "Remplis les blancs ici, ils suivront dans ton mail. Ou laisse une IA te les poser un par un, puis te rendre la lettre.": "Fëll d'Lächer hei aus, si kommen da mat an deng Mail. Oder looss eng KI dir se een nom anere stellen an dir duerno de Bréif zréckginn.",
 "Copié, colle-le dans ton IA": "Kopéiert, setz et an deng KI",
@@ -167,5 +166,6 @@
 "Dans <cite>Verre Cassé</cite>, le roman d'Alain Mabanckou, le patron d'un bar remet un cahier à l'un de ses clients, pour que le lieu garde sa mémoire. Ici, le cahier s'ouvre à la page où tu es.": "A <cite>Verre Cassé</cite>, dem Roman vum Alain Mabanckou, gëtt de Patron vun enger Bar engem vu senge Clienten en Heft, fir datt d'Plaz hir Erënnerung behält. Hei geet d'Heft op där Säit op, wou s de bass.",
 "Une histoire qu'on t'a transmise. Une bière ratée. Une phrase entendue à deux heures du matin et jamais oubliée. Une brasserie qu'il faudrait filmer. Un doute.": "Eng Geschicht, déi een dir weiderginn huet. E Béier, dee schifgaangen ass. E Saz, deen s de um zwou Auer moies héieren an ni vergiess hues. Eng Brauerei, déi ee misst filmen. En Zweiwel.",
 "La lettre": "De Bréif",
-"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "Hues du léiwer dat wäisst Blat? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>"
+"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "Hues du léiwer dat wäisst Blat? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>",
+"Il est deux heures du matin et la porte est encore ouverte. J'arrive de [d'où tu viens].": "Et ass zwou Auer moies, an d'Dier steet nach op. Ech komme vu [wou s de hierkënns]."
 }

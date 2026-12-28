@@ -134,13 +134,12 @@
 "INT. LE COMPTOIR. À TOI.": "É WÁ JƐ HWE TOWE JÍ BƆ A NǍ ƉƆ XÓ.",
 "La lettre est déjà commencée. Il n'y manque que toi.": "Wema ɔ ko bɛ́. Nǔ e hwedó é bǐ wɛ nyí hwi.",
 "Une histoire, autour d'une mousse": "Tan ɖé, autour d'une mousse",
-"Je m'appelle [ton nom], j'arrive de [d'où tu viens].": "Nyikɔ ce nɔ nyí [nyikɔ towe]. [tò towe] mɛ wɛ un gosín.",
 "Ce soir je bois [ton verre], et voici l'histoire que je tiens de [qui te l'a racontée].": "Zǎn élɔ́ mɛ ɔ́, un ɖò [ahan towe] nu wɛ. Tan e [mɛ e ɖɔ nú we é] ɖɔ nú mì é ɖíe.",
 "[l'histoire, comme elle vient]": "[ɖɔ tan ɔ ɖò fí]",
 "Elle m'a laissé une question. [ta question]": "Tan enɛ jó mì dó bɔ un ɖó nùkanbyɔ ɖé. [nùkanbyɔ towe]",
 "Si je devais la transmettre, ce serait à [un prénom, un visage].": "Un jló ná ɖɔ tan élɔ́ nú [mɛɖé sín nyikɔ].",
 "Maintenant qu'elle est écrite, qu'est-ce qu'on en fait ? [ton idée, ou rien]": "Tan ɔ wɛ è wlan dìn. Etɛ mǐ ka na wà na ? [nǔ e a lin é]",
-"Lecture faite, je persiste et je signe. [ta signature]": "Un xa wema elɔ. Nǔgbó ɔ́ wɛ. [nyikɔ towe]",
+"Lecture faite, je persiste et je signe. [ton nom]": "Un xa wema elɔ. Nǔgbó ɔ́ wɛ. [nyikɔ towe]",
 "Envoyer la lettre par mail": "Sɛ́ wema ɔ dó gbɔn e-mail jí",
 "Remplis les blancs ici, ils suivront dans ton mail. Ou laisse une IA te les poser un par un, puis te rendre la lettre.": "Wlan nǔ dó fí e ɖò vɔ̌ lɛ é, enɛ gudo hǔn, sɛ́ wema ɔ dó. IA ɖé sixu lɛ́ d'alɔ we bɔ a na wlan.",
 "Copié, colle-le dans ton IA": "É fó",
@@ -167,5 +166,6 @@
 "Dans <cite>Verre Cassé</cite>, le roman d'Alain Mabanckou, le patron d'un bar remet un cahier à l'un de ses clients, pour que le lieu garde sa mémoire. Ici, le cahier s'ouvre à la page où tu es.": "Ɖò <cite>Verre Cassé</cite>, wema e Alain Mabanckou wlan é mɛ ɔ, bar ɖé sín gǎn nɔ na wema ɖé axisinɔ ɖé, bonu è ma wɔn fí ɔ ó. Fí lɔmɔ̌ ɔ, wema ɔ ɖò nuvo.",
 "Une histoire qu'on t'a transmise. Une bière ratée. Une phrase entendue à deux heures du matin et jamais oubliée. Une brasserie qu'il faudrait filmer. Un doute.": "Tan e mɛɖé ɖɔ nú we é ɖé. Bia nyanya ɖé. Xógbe ɖé sín zǎnmɛ bɔ a wɔn gbeɖé ǎ. Nǔxokpɔ́n ɖé.",
 "La lettre": "Wema ɔ",
-"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "A jló ná wlán nǔ hwiɖokponɔ à ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>"
+"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "A jló ná wlán nǔ hwiɖokponɔ à ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>",
+"Il est deux heures du matin et la porte est encore ouverte. J'arrive de [d'où tu viens].": "Zǎnzǎn gan wè wɛ, bɔ hɔn ɔ kpó ɖò hunhun wɛ. [tò towe] mɛ wɛ un gosín."
 }

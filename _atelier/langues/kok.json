@@ -134,13 +134,12 @@
 "INT. LE COMPTOIR. À TOI.": "भितर. काउंटर. आतां तुजी पाळी.",
 "La lettre est déjà commencée. Il n'y manque que toi.": "पत्र आदींच सुरू जालां. फकत तूंच उणो पडटा.",
 "Une histoire, autour d'une mousse": "एक काणी, एका फेंसाळ गिलासा भोंवतणी",
-"Je m'appelle [ton nom], j'arrive de [d'où tu viens].": "म्हजें नांव [तुजें नांव], म्हजें येवप [खंयच्यान].",
 "Ce soir je bois [ton verre], et voici l'histoire que je tiens de [qui te l'a racontée].": "आयज रातीं म्हज्या हातांत आसा [तुजो गिलास], आनी ही काणी म्हाका मेळ्ळी [कोणें सांगली] हांचेकडल्यान.",
 "[l'histoire, comme elle vient]": "[काणी, जशी याद जाता तशी]",
 "Elle m'a laissé une question. [ta question]": "तिणें म्हाका एक प्रस्न दिला. [तुजो प्रस्न]",
 "Si je devais la transmettre, ce serait à [un prénom, un visage].": "ती फुडें दिवंची पडली जाल्यार, ती वतली [एक नांव, एक चेरो] हांचेकडेन.",
 "Maintenant qu'elle est écrite, qu'est-ce qu'on en fait ? [ton idée, ou rien]": "आतां ती बरोवन जाल्या, तर तिचें कितें करप? [तुजी कल्पना, वा कांयच ना]",
-"Lecture faite, je persiste et je signe. [ta signature]": "वाचून पळयलें, सगळें खरें, आनी ही म्हजी सय. [तुजी सय]",
+"Lecture faite, je persiste et je signe. [ton nom]": "वाचून पळयलें, सगळें खरें, आनी ही म्हजी सय. [तुजें नांव]",
 "Envoyer la lettre par mail": "पत्र मेलान धाड",
 "Remplis les blancs ici, ils suivront dans ton mail. Ou laisse une IA te les poser un par un, puis te rendre la lettre.": "रिकाम्यो सुवाती हांगाच भर, त्यो तुज्या मेलांत येतल्यो. वा एका AI क एकेक करून विचारूंक दी, आनी मागीर पत्र परत घे.",
 "Copié, colle-le dans ton IA": "कॉपी जालें, तुज्या AI त पेस्ट कर",
@@ -167,5 +166,6 @@
 "Dans <cite>Verre Cassé</cite>, le roman d'Alain Mabanckou, le patron d'un bar remet un cahier à l'un de ses clients, pour que le lieu garde sa mémoire. Ici, le cahier s'ouvre à la page où tu es.": "Alain Mabanckou हांचे <cite>Verre Cassé</cite> (“फुटिल्लो गिलास”) हे कादंबरेंत बाराचो मालक एका गिरायकाक एक वही दिता, त्या सुवातेची याद उरची म्हूण. हांगा वही उगडटा ती तूं आसा त्या पानार.",
 "Une histoire qu'on t'a transmise. Une bière ratée. Une phrase entendue à deux heures du matin et jamais oubliée. Une brasserie qu'il faudrait filmer. Un doute.": "कोणेंतरी तुका सांगिल्ली काणी. फसकटिल्ली बिअर. फांतोडेच्या दोन वरांचेर आयकल्लें आनी केन्नाच विसरूंक नाशिल्लें वाक्य. चित्रीत करपाकूच जाय अशी ब्रुअरी. एक दुबाव.",
 "La lettre": "पत्र",
-"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "तुका कोरें पान आवडटा? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>"
+"Tu préfères la page blanche ? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>": "तुका कोरें पान आवडटा? <a href=\"mailto:c@gurval.com\">c@gurval.com</a>",
+"Il est deux heures du matin et la porte est encore ouverte. J'arrive de [d'où tu viens].": "फांतोडेचीं दोन वाजल्यांत, आनी दार अजून उगडें आसा. म्हजें येवप [खंयच्यान]."
 }

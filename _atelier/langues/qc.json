@@ -8,7 +8,6 @@
 "Installez-vous": "Tirez-vous une bûche",
 "Il faut deux mains, ou un ami.": "Il faut deux mains, ou un chum.",
 "Tu en prendras bien un autre.": "Tu vas bien en prendre un autre.",
-"Je m'appelle [ton nom]. Voici une photo pour le cabinet, je la joins à ce mail.": "Je m'appelle [ton nom]. Voici une photo pour le cabinet, je la joins à ce courriel.",
 "Envoyer la lettre par mail": "Envoyer la lettre par courriel",
 "Remplis les blancs ici, ils suivront dans ton mail. Ou laisse une IA te les poser un par un, puis te rendre la lettre.": "Remplis les blancs ici, ils vont suivre dans ton courriel. Ou laisse une IA te les demander un par un, puis te rendre la lettre.",
 "Aide-moi à écrire une lettre à Guru Bhai et Hale, qui tiennent le podcast Autour d'une mousse.\n\nOuvre d'abord la page d'où je viens, {url}, et relie mes réponses à ce qu'elle raconte, seulement quand le lien est vrai. Si elle ne s'ouvre pas, dis-le-moi.\n\nPose-moi ensuite les blancs de la lettre ci-dessous, une question à la fois, comme on le ferait au comptoir. Quand je reste vague, demande un visage, une odeur, une date. « Je ne sais pas » compte comme une réponse. N'invente rien, ne réponds pas à ma place, et ne rends pas mon histoire plus belle qu'elle n'est.\n\nÀ la fin, rends-moi la lettre remplie avec mes mots, sans rien ajouter. Signe avec ton nom d'IA, qu'ils sachent qui a tenu la plume. J'enverrai le tout à c@gurval.com.\n\nVoici la lettre.": "Aide-moi à écrire une lettre à Guru Bhai et Hale, qui tiennent le balado Autour d'une mousse.\n\nOuvre d'abord la page d'où j'arrive, {url}, et relie mes réponses à ce qu'elle raconte, seulement quand le lien est vrai. Si elle n'ouvre pas, dis-moi-le.\n\nDemande-moi ensuite les blancs de la lettre ci-dessous, une question à la fois, comme on jase au bar. Quand je reste vague, demande un visage, une odeur, une date. « Je ne sais pas » compte comme une réponse. N'invente rien, ne réponds pas à ma place, et ne rends pas mon histoire plus belle qu'elle l'est.\n\nÀ la fin, rends-moi la lettre remplie avec mes mots, sans rien ajouter. Signe avec ton nom d'IA, qu'ils sachent qui a tenu la plume. Je vais envoyer le tout à c@gurval.com.\n\nVoici la lettre.",
@@ -41,7 +40,6 @@
 "Lancer la vidéo, 37 minutes": "Partir la vidéo, 37 minutes",
 "Lancer la vidéo, 23 minutes": "Partir la vidéo, 23 minutes",
 "INT. CHEZ TOI. UN PLACARD S'OUVRE.": "INT. CHEZ VOUS. UNE ARMOIRE S'OUVRE.",
-"Je m'appelle [ton nom]. Chez moi, un objet a changé de métier.": "Je m'appelle [ton nom]. Chez nous, un objet a changé de métier.",
 "Je n'ai jamais pu jeter [ce que tu gardes], parce que [la raison].": "Je n'ai jamais été capable de jeter [ce que tu gardes], parce que [la raison].",
 "Autour d'une mousse, une bière, une question, une histoire": "Autour d'une mousse, une broue, une question, une histoire",
 "Un podcast filmé autour d'une bière et d'une question. Des brasseurs, des lieux, un script tapé à la machine, et tes histoires. Avec Guru Bhai et Hale, de Metz à Pune.": "Un balado filmé autour d'une broue et d'une question. Des brasseurs, des lieux, un script tapé à la dactylo, et tes histoires. Avec Guru Bhai et Hale, de Metz à Pune.",
@@ -58,5 +56,7 @@
 "Qui publie autourdunemousse.fr, ce que le site mesure et ce qu'il ne fait pas, les cookies, les droits sur les textes et les photos. Une seule adresse, c@gurval.com.": "Qui publie autourdunemousse.fr, ce que le site mesure et ce qu'il ne fait pas, les témoins, les droits sur les textes et les photos. Une seule adresse, c@gurval.com.",
 "Les textes, les photographies, le script et les lettres tirées de la machine à écrire appartiennent à leur auteur. Toute reproduction demande son accord préalable, et un mail suffit pour le demander.": "Les textes, les photographies, le script et les lettres tirées de la machine à écrire appartiennent à leur auteur. Toute reproduction demande son accord préalable, et un courriel suffit pour le demander.",
 "Ce site ne demande ni compte, ni inscription. Ce que tu écris dans la lettre reste dans ta page. Rien ne part tant que tu n'envoies pas toi-même le mail, et ton mail ne sert qu'à te répondre.": "Ce site ne demande ni compte, ni inscription. Ce que tu écris dans la lettre reste dans ta page. Rien ne part tant que tu n'envoies pas toi-même le courriel, et ton courriel sert seulement à te répondre.",
-"Les cookies": "Les témoins, ou cookies"
+"Les cookies": "Les témoins, ou cookies",
+"Chez moi, un objet a changé de métier.": "Chez nous, un objet a changé de métier.",
+"Il restait un clou. Voici une photo, je la joins à ce mail.": "Il restait un clou. Voici une photo, je la joins à ce courriel."
 }

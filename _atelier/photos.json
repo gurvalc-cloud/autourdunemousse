@@ -1,0 +1,700 @@
+{
+ "bia-hoi-hanoi": {
+  "alt": "Comptoir jaune et rouge de bia hơi dans une rue de Hanoï, des pichets en plastique dessus et des fûts en inox au sol",
+  "titre": "Bia hơi",
+  "mot": "La bière fraîche du jour, tirée sur le trottoir.",
+  "fichiers": [
+   [
+    "bia-hoi-hanoi-1000.webp",
+    1000,
+    1778
+   ],
+   [
+    "bia-hoi-hanoi-520.webp",
+    520,
+    924
+   ]
+  ],
+  "lieu": "Hanoï",
+  "pays": "Vietnam",
+  "annee": 2024,
+  "mois": 2
+ },
+ "bar-rouge-ho-chi-minh-ville": {
+  "alt": "Bar vide aux lampes rouges à Hô-Chi-Minh-Ville, murs couverts d'assiettes et de bouteilles, tabourets noirs au comptoir",
+  "titre": "Le bar rouge",
+  "mot": "Personne au comptoir, et pourtant il parle.",
+  "fichiers": [
+   [
+    "bar-rouge-ho-chi-minh-ville-1000.webp",
+    1000,
+    1778
+   ],
+   [
+    "bar-rouge-ho-chi-minh-ville-520.webp",
+    520,
+    924
+   ]
+  ],
+  "lieu": "Hô-Chi-Minh-Ville",
+  "pays": "Vietnam",
+  "annee": 2024,
+  "mois": 1
+ },
+ "diable-qui-rit-ho-chi-minh-ville": {
+  "alt": "Verre de bière ambrée trouble à la mousse épaisse, à côté d'une bouteille dont l'étiquette montre un diable bleu qui rit",
+  "titre": "Le diable qui rit",
+  "mot": "Lui sait ce qu'il y a dans le verre.",
+  "fichiers": [
+   [
+    "diable-qui-rit-ho-chi-minh-ville-1000.webp",
+    1000,
+    1600
+   ],
+   [
+    "diable-qui-rit-ho-chi-minh-ville-520.webp",
+    520,
+    832
+   ]
+  ],
+  "lieu": "Hô-Chi-Minh-Ville",
+  "pays": "Vietnam",
+  "annee": 2024,
+  "mois": 1
+ },
+ "cuve-de-cuivre-hanoi": {
+  "alt": "Petite cuve de brassage en cuivre contre un mur de briques, près d'une vitre ouverte sur une rue de Hanoï",
+  "titre": "Le cuivre et la rue",
+  "mot": "Même métal qu'en Lorraine, autre lumière.",
+  "fichiers": [
+   [
+    "cuve-de-cuivre-hanoi-1000.webp",
+    1000,
+    1778
+   ],
+   [
+    "cuve-de-cuivre-hanoi-520.webp",
+    520,
+    924
+   ]
+  ],
+  "lieu": "Hanoï",
+  "pays": "Vietnam",
+  "annee": 2024,
+  "mois": 2
+ },
+ "kingfisher-kochi": {
+  "alt": "Bouteille de Kingfisher entre deux verres de bière sur une table de pierre mouillée, un filet et la mer derrière",
+  "titre": "Kingfisher, la mer derrière",
+  "mot": "Une table mouillée, deux verres, un filet.",
+  "fichiers": [
+   [
+    "kingfisher-kochi-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "kingfisher-kochi-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "près de Kochi",
+  "pays": "Inde",
+  "annee": 2022,
+  "mois": 6
+ },
+ "gobelets-great-state": {
+  "alt": "Deux gobelets de bière blonde trouble, l'un marqué Great State Ale Works, sur une table en bois au soleil",
+  "titre": "Great State",
+  "mot": "Deux gobelets, une table, le soleil.",
+  "fichiers": [
+   [
+    "gobelets-great-state-1000.webp",
+    1000,
+    1387
+   ],
+   [
+    "gobelets-great-state-520.webp",
+    520,
+    721
+   ]
+  ],
+  "annee": 2024,
+  "mois": 4
+ },
+ "verre-toit": {
+  "alt": "Verre à pied gravé Toit rempli de bière dorée trouble, dans la pénombre d'une salle de bar",
+  "titre": "Toit",
+  "mot": "La salle s'efface, le verre reste.",
+  "fichiers": [
+   [
+    "verre-toit-1000.webp",
+    1000,
+    1707
+   ],
+   [
+    "verre-toit-520.webp",
+    520,
+    887
+   ]
+  ],
+  "annee": 2024,
+  "mois": 5
+ },
+ "verre-du-cocher-verdun": {
+  "alt": "Verre à boule tenu par un support en bois, rempli de bière ambrée, sur une terrasse au bord de la Meuse à Verdun",
+  "titre": "Le verre du cocher",
+  "mot": "Sans son bois, il ne tient pas debout.",
+  "fichiers": [
+   [
+    "verre-du-cocher-verdun-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "verre-du-cocher-verdun-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "Verdun",
+  "pays": "France",
+  "annee": 2022,
+  "mois": 9
+ },
+ "orval-feuilles-de-vigne": {
+  "alt": "Un verre et une bouteille d'Orval posés sur une rambarde noire, au milieu des feuilles de vigne",
+  "titre": "Orval dans la vigne",
+  "mot": "Le grain rend visite au raisin.",
+  "fichiers": [
+   [
+    "orval-feuilles-de-vigne-1000.webp",
+    1000,
+    1440
+   ],
+   [
+    "orval-feuilles-de-vigne-520.webp",
+    520,
+    749
+   ]
+  ],
+  "pays": "France",
+  "annee": 2025,
+  "mois": 8
+ },
+ "garde-orval": {
+  "alt": "Panneau orange intitulé Garde devant une cuve en inox de la brasserie d'Orval",
+  "titre": "La garde",
+  "mot": "Ici, le métier consiste à attendre.",
+  "fichiers": [
+   [
+    "garde-orval-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "garde-orval-700.webp",
+    700,
+    394
+   ]
+  ],
+  "lieu": "Villers-devant-Orval",
+  "pays": "Belgique",
+  "annee": 2025,
+  "mois": 9
+ },
+ "futs-reims": {
+  "alt": "Longues piles de vieux fûts de bois marqués à la peinture blanche dans une grande cave de Reims",
+  "titre": "La bibliothèque",
+  "mot": "On y range des années.",
+  "fichiers": [
+   [
+    "futs-reims-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "futs-reims-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "Reims",
+  "pays": "France",
+  "annee": 2022,
+  "mois": 10
+ },
+ "foudres-alsace": {
+  "alt": "Rangée de grands foudres de bois numérotés dans une cave alsacienne, qui rapetissent vers le fond",
+  "titre": "Les foudres",
+  "mot": "Chacun son numéro, chacun son temps.",
+  "fichiers": [
+   [
+    "foudres-alsace-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "foudres-alsace-700.webp",
+    700,
+    394
+   ]
+  ],
+  "lieu": "près de Kaysersberg",
+  "pays": "France",
+  "annee": 2025,
+  "mois": 11
+ },
+ "chai-normandie": {
+  "alt": "Chai sombre sous une vieille charpente, des fûts alignés de chaque côté et un mur de tonneaux éclairé au fond",
+  "titre": "Sous la charpente",
+  "mot": "Une nef, et des tonneaux pour bancs.",
+  "fichiers": [
+   [
+    "chai-normandie-1000.webp",
+    1000,
+    1200
+   ],
+   [
+    "chai-normandie-520.webp",
+    520,
+    624
+   ]
+  ],
+  "lieu": "près de Pont-l'Évêque",
+  "pays": "France",
+  "annee": 2020,
+  "mois": 10
+ },
+ "comptoir-sur-tonneaux-beaujolais": {
+  "alt": "Comptoir de cuivre bordé d'une corde et posé sur des tonneaux noirs, sous de grosses poutres, dans le Beaujolais",
+  "titre": "Le comptoir sur tonneaux",
+  "mot": "Du vin, oui. Le rituel, lui, est le même.",
+  "fichiers": [
+   [
+    "comptoir-sur-tonneaux-beaujolais-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "comptoir-sur-tonneaux-beaujolais-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "près de Villefranche-sur-Saône",
+  "pays": "France",
+  "annee": 2021,
+  "mois": 11
+ },
+ "verres-de-degustation": {
+  "alt": "Comptoir photographié de biais, une rangée de petits verres de dégustation et des bières de plusieurs couleurs",
+  "titre": "Le choix du verre et du contenu",
+  "mot": "Tu en prendras bien un autre.",
+  "fichiers": [
+   [
+    "verres-de-degustation-1400.webp",
+    1400,
+    677
+   ],
+   [
+    "verres-de-degustation-700.webp",
+    700,
+    338
+   ]
+  ],
+  "annee": 2020,
+  "mois": 2
+ },
+ "chope-au-comptoir": {
+  "alt": "Grosse chope de bière ambrée sur une table en bois, devant un bar aux étagères pleines de bouteilles",
+  "titre": "La chope",
+  "mot": "Il faut deux mains, ou un ami.",
+  "fichiers": [
+   [
+    "chope-au-comptoir-1000.webp",
+    1000,
+    1636
+   ],
+   [
+    "chope-au-comptoir-520.webp",
+    520,
+    850
+   ]
+  ],
+  "annee": 2023,
+  "mois": 11
+ },
+ "gres-et-verre": {
+  "alt": "Chope en grès à reliefs à côté d'une bouteille de bière munichoise, du lilas derrière",
+  "titre": "Le grès et le verre",
+  "mot": "Deux façons de garder la fraîcheur.",
+  "fichiers": [
+   [
+    "gres-et-verre-1000.webp",
+    1000,
+    1564
+   ],
+   [
+    "gres-et-verre-520.webp",
+    520,
+    814
+   ]
+  ],
+  "annee": 2025,
+  "mois": 4
+ },
+ "paix-dieu": {
+  "alt": "Grand verre à pied Charles Quint rempli de bière dorée, à côté d'une bouteille de Paix Dieu, sur une table en bois au soleil",
+  "titre": "Paix Dieu",
+  "mot": "Un empereur sur le verre, une trêve sur la bouteille.",
+  "fichiers": [
+   [
+    "paix-dieu-1000.webp",
+    1000,
+    1671
+   ],
+   [
+    "paix-dieu-520.webp",
+    520,
+    869
+   ]
+  ],
+  "lieu": "près de Saint-Mihiel",
+  "pays": "France",
+  "annee": 2024,
+  "mois": 11
+ },
+ "bad-triple-lyon": {
+  "alt": "Verre de bière ambrée et bouteille de Bad Triple vus au ras de la table, une façade claire de Lyon floue derrière",
+  "titre": "Au ras de la table",
+  "mot": "De là, les monuments paraissent raisonnables.",
+  "fichiers": [
+   [
+    "bad-triple-lyon-1400.webp",
+    1400,
+    1388
+   ],
+   [
+    "bad-triple-lyon-700.webp",
+    700,
+    694
+   ]
+  ],
+  "lieu": "Lyon",
+  "pays": "France",
+  "annee": 2022,
+  "mois": 11
+ },
+ "domination-hollandaise-cork": {
+  "alt": "Deux verres de bière hollandaise sur des dessous en papier dentelle, dans un pub de Cork",
+  "titre": "La domination hollandaise",
+  "mot": "Vue d'Irlande, avec dentelle.",
+  "fichiers": [
+   [
+    "domination-hollandaise-cork-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "domination-hollandaise-cork-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "Cork",
+  "pays": "Irlande",
+  "annee": 2017,
+  "mois": 3
+ },
+ "gobelet-guinguette": {
+  "alt": "Une main tient un gobelet de bière devant une guinguette sous les arbres, avec des guirlandes colorées",
+  "titre": "La guinguette",
+  "mot": "Un arbre, des lampions, un gobelet.",
+  "fichiers": [
+   [
+    "gobelet-guinguette-945.webp",
+    945,
+    1640
+   ],
+   [
+    "gobelet-guinguette-520.webp",
+    520,
+    902
+   ]
+  ],
+  "annee": 2025,
+  "mois": 8
+ },
+ "verre-du-musee": {
+  "alt": "Dans un jardin, une bière ambrée dans un verre du Musée français de la brasserie de Saint-Nicolas-de-Port, un chandelier d'argent à côté",
+  "titre": "Le verre du musée",
+  "mot": "Saint-Nicolas-de-Port, servi au jardin.",
+  "fichiers": [
+   [
+    "verre-du-musee-1400.webp",
+    1400,
+    864
+   ],
+   [
+    "verre-du-musee-700.webp",
+    700,
+    432
+   ]
+  ],
+  "annee": 2026,
+  "mois": 6
+ },
+ "plaque-biere-de-jarny": {
+  "alt": "Plaque ancienne Bière de Jarny, un personnage rouge y porte une chope géante débordant de mousse",
+  "titre": "Bière de Jarny",
+  "mot": "La brasserie est partie. La plaque sourit encore.",
+  "fichiers": [
+   [
+    "plaque-biere-de-jarny-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "plaque-biere-de-jarny-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "Saint-Nicolas-de-Port",
+  "pays": "France",
+  "annee": 2026,
+  "mois": 2
+ },
+ "porte-du-chaudron": {
+  "alt": "Porte en bois de la Micro-Brasserie du Chaudron, un panneau blanc y montre un animal qui remue un chaudron",
+  "titre": "La porte du Chaudron",
+  "mot": "Une porte qui donne envie d'entrer.",
+  "fichiers": [
+   [
+    "porte-du-chaudron-1000.webp",
+    1000,
+    1760
+   ],
+   [
+    "porte-du-chaudron-520.webp",
+    520,
+    915
+   ]
+  ],
+  "lieu": "près de Toul",
+  "pays": "France",
+  "annee": 2026,
+  "mois": 1
+ },
+ "brassage-au-jardin": {
+  "alt": "Brassage en plein air, une marmite pleine de grains se vide par un tuyau dans une seconde marmite posée dans l'herbe",
+  "titre": "Le brassage au jardin",
+  "mot": "Deux marmites, un tuyau, de la patience.",
+  "fichiers": [
+   [
+    "brassage-au-jardin-1000.webp",
+    1000,
+    1600
+   ],
+   [
+    "brassage-au-jardin-520.webp",
+    520,
+    832
+   ]
+  ],
+  "annee": 2026,
+  "mois": 6
+ },
+ "plant-de-houblon": {
+  "alt": "Jeune plant de houblon Centennial aux racines nues, posé sur un lit de petites pierres dans un pot",
+  "titre": "Centennial",
+  "mot": "Racines nues. Il faut commencer quelque part.",
+  "fichiers": [
+   [
+    "plant-de-houblon-1000.webp",
+    1000,
+    1636
+   ],
+   [
+    "plant-de-houblon-520.webp",
+    520,
+    850
+   ]
+  ],
+  "pays": "France",
+  "annee": 2025,
+  "mois": 1
+ },
+ "tonnelet": {
+  "alt": "Petit tonneau en bois cerclé de métal avec son robinet et sa bonde, devant une fenêtre ouverte sur un jardin",
+  "titre": "Le tonnelet",
+  "mot": "Vide, il attend déjà.",
+  "fichiers": [
+   [
+    "tonnelet-1000.webp",
+    1000,
+    1333
+   ],
+   [
+    "tonnelet-520.webp",
+    520,
+    693
+   ]
+  ],
+  "annee": 2026,
+  "mois": 5
+ },
+ "tapis-hopstore": {
+  "alt": "Tapis de bar noir marqué Hopstore en lettres dorées, éclairé par une ampoule à filament et une bougie",
+  "titre": "Hopstore",
+  "mot": "Un lieu, un QG, un symbole.",
+  "fichiers": [
+   [
+    "tapis-hopstore-1000.webp",
+    1000,
+    1289
+   ],
+   [
+    "tapis-hopstore-520.webp",
+    520,
+    670
+   ]
+  ],
+  "pays": "France",
+  "annee": 2025,
+  "mois": 12
+ },
+ "cuivres-de-saint-nicolas-de-port": {
+  "alt": "Cuves de cuivre de l'ancienne brasserie de Saint-Nicolas-de-Port devant ses verrières à losanges jaunes",
+  "titre": "Au cœur, le cuivre",
+  "mot": "Une cathédrale de béton, de verre et d'acier.",
+  "fichiers": [
+   [
+    "cuivres-de-saint-nicolas-de-port-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "cuivres-de-saint-nicolas-de-port-700.webp",
+    700,
+    394
+   ]
+  ],
+  "lieu": "Saint-Nicolas-de-Port",
+  "pays": "France"
+ },
+ "carnet-du-premier-brassin": {
+  "alt": "Carnet manuscrit ouvert sur la première tentative de brassage de Guru Bhai, datée du 12 juin 2022, et une note sur le banian",
+  "titre": "Le carnet du premier brassin",
+  "mot": "« Chute brutale de température (difficile, il fait chaud ici). »",
+  "fichiers": [
+   [
+    "carnet-du-premier-brassin-1360.webp",
+    1360,
+    882
+   ],
+   [
+    "carnet-du-premier-brassin-700.webp",
+    700,
+    454
+   ]
+  ],
+  "annee": 2022,
+  "mois": 6
+ },
+ "banian-de-pune": {
+  "alt": "Grand banian de Pune aux racines aériennes tombant jusqu'au sol",
+  "titre": "Le banian",
+  "mot": "Il descend pour s'élever.",
+  "fichiers": [
+   [
+    "banian-de-pune-750.webp",
+    750,
+    1000
+   ],
+   [
+    "banian-de-pune-520.webp",
+    520,
+    693
+   ]
+  ],
+  "lieu": "Pune",
+  "pays": "Inde"
+ },
+ "guru-bhai-et-hale": {
+  "alt": "Guru Bhai et Hale côte à côte, un verre à la main",
+  "titre": "Les deux compères",
+  "mot": "La mousse n'est pas le sujet. Elle est le prétexte.",
+  "fichiers": [
+   [
+    "guru-bhai-et-hale-1352.webp",
+    1352,
+    1123
+   ],
+   [
+    "guru-bhai-et-hale-700.webp",
+    700,
+    581
+   ]
+  ]
+ },
+ "brasserie-des-trevires": {
+  "alt": "Guru Bhai, Yves Cornerotte et Hale autour d'un verre à la Brasserie des Trévires, à Lamorteau",
+  "titre": "À Lamorteau",
+  "mot": "Trois verres, trois questions.",
+  "fichiers": [
+   [
+    "brasserie-des-trevires-1400.webp",
+    1400,
+    737
+   ],
+   [
+    "brasserie-des-trevires-700.webp",
+    700,
+    369
+   ]
+  ],
+  "lieu": "Lamorteau",
+  "pays": "Belgique",
+  "annee": 2026
+ },
+ "salle-de-brassage-des-trevires": {
+  "alt": "Salle de brassage de la Brasserie des Trévires, cuves de cuivre et fermenteurs en inox vus de l'étage",
+  "titre": "Vue d'en haut",
+  "mot": "À la cime des fermenteurs.",
+  "fichiers": [
+   [
+    "salle-de-brassage-des-trevires-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "salle-de-brassage-des-trevires-700.webp",
+    700,
+    394
+   ]
+  ],
+  "lieu": "Lamorteau",
+  "pays": "Belgique",
+  "annee": 2026
+ },
+ "sept-baobabs": {
+  "alt": "Sept jeunes baobabs aux feuilles vertes, plantés dans un même pot noir",
+  "titre": "Sept baobabs",
+  "mot": "Un pot, la Lorraine, et tout le temps devant eux.",
+  "fichiers": [
+   [
+    "sept-baobabs-560.webp",
+    560,
+    828
+   ],
+   [
+    "sept-baobabs-280.webp",
+    280,
+    414
+   ]
+  ]
+ }
+}

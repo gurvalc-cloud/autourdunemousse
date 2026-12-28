@@ -1,58 +1,47 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guide pour qui travaille sur ce dépôt. Site statique d'Autour d'une mousse, publié par GitHub Pages depuis `main` (`CNAME`, autourdunemousse.fr). Pousser sur `main`, c'est mettre en ligne.
 
-## Dev server
+## Où écrire
 
-Two options — both serve on port 3000 with live reload:
+On écrit dans `_atelier/`, jamais dans les pages `.html` de la racine ni dans les dossiers de langue, qui sont générés.
 
 ```bash
-npm run dev          # npx live-server (requires Node)
-python3 server.py    # custom SSE-based server (no dependencies)
+python3 _atelier/generer.py               # écrit toutes les pages, sitemap.xml, llms.txt et les redirections
+python3 _atelier/generer.py manque mr     # les phrases à traduire en marathi, numérotées
+python3 _atelier/generer.py verse mr f.txt  # verse des traductions, une par ligne : numéro<tab>phrase
+python3 server.py                         # serveur local, port 3000, rechargement automatique
 ```
 
-`server.py` injects a live-reload `<script>` tag via SSE into every HTML response and watches all files for changes.
+Aucune dépendance, seulement la bibliothèque standard de Python.
 
-## Architecture
+| Fichier | Rôle |
+|---|---|
+| `_atelier/pages/*.html` | Le texte français de chaque page. En-tête `titre`, `court`, `classe`, `description`, puis `---`, puis le corps. |
+| `_atelier/lettres.py` | Une lettre à compléter par page, et la consigne donnée aux IA. Tout arrive à c@gurval.com. |
+| `_atelier/episodes.json` | Vidéos, dates, chapitres. Ajouter un épisode, c'est ajouter une entrée et une page. |
+| `_atelier/photos.json`, `cabinet.json` | Légendes, textes alternatifs, ordre du mur. |
+| `_atelier/drapeaux.py` | Drapeaux et emblèmes, leur symbole, l'arbre du lieu. |
+| `_atelier/langues/*.json` | Dictionnaires français vers chaque langue. |
+| `_atelier/polices.py` | Réduit les polices marathi, konkani et chinoise aux signes employés. À relancer quand ces textes changent (demande fonttools et brotli). |
+| `styles.css`, `scripts.js`, `consentement.js`, `assets/toile.js` | Une feuille de style, les gestes de la page, la mesure d'audience, la toile qui se peint. |
 
-Pure static site — no build step, no framework, no bundler.
+Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}`, `{{chaine}}`, `{{r}}` (chemin vers la racine).
 
-- **`styles.css`** — the single active stylesheet, shared by all pages. Defines CSS variables (`--fond`, `--texte`, `--accent`, `--secondaire`, `--surface`) and all component styles. Edit this file for any visual changes.
-- **`scripts.js`** — shared across all pages. Handles two things: active nav link highlighting (header `nav a`) and the scroll-nav rouleau toggle (bottom fixed menu).
-- **`styles/theme.css` + `styles/utilities.css`** — an alternative dark theme (navy, `--bg: #0f1724`). Not linked in any page — kept as a design exploration, not in production.
+## Les langues
 
-## Adding or editing pages
+Le français est la source. Une page n'existe dans une langue que si toutes ses phrases y sont traduites. Sinon son drapeau est grisé et mène à l'accueil de cette langue. L'ordre des drapeaux ne change jamais. Changer une phrase française demande de la retraduire partout, `manque` dit lesquelles.
 
-Every page follows the same structure:
-1. `<head>` links `styles.css` + Google Fonts (Special Elite, Courier Prime)
-2. `<header class="site-header">` with inline `<nav>` (active state set by JS)
-3. `<main class="container"><article class="content-card">` wrapping all content
-4. `<footer class="site-footer">` with last-update date
-5. The `#scrollNav` bottom rouleau block (see below)
-6. `<script src="scripts.js"></script>` just before `</body>`
+Le québécois et la page du Bénin partent du français, leur dictionnaire ne contient que ce qui change (`PARTIELLES` dans `generer.py`). Le luxembourgeois, le konkani et le Bénin n'ont que l'accueil et la lettre. Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
 
-When adding a new page, copy the scroll-nav block from any existing page verbatim and add the new page's link to the `<nav>` inside `.scroll-panel` **in all pages**.
+## Sécurité
 
-## Scroll-nav (rouleau)
+- La politique de sécurité (CSP) est dans chaque page, constante `POLITIQUE` de `generer.py`. Tout nouveau service extérieur doit y être ajouté, sinon le navigateur le refuse. Un script écrit dans la page doit y avoir son empreinte.
+- Google Analytics ne se charge qu'après accord, YouTube qu'après un clic. Polices, scripts et images sont servis par le site.
+- Photos : jamais de position GPS ni d'appareil. L'auteur et les droits sont écrits dans le fichier (XMP).
+- `robots.txt` et `.well-known/tdmrep.json` refusent l'entraînement des IA. Les moteurs de recherche et la lecture à la demande restent permis.
+- `_config.yml` tient hors ligne les fichiers de travail.
 
-The bottom navigation is a fixed panel that unrolls upward. It is manually duplicated in each HTML file — there is no templating. The nav contains 6 links with `<hr class="scroll-sep">` dividers. Stagger animation uses `nth-of-type` (not `nth-child`) because `<hr>` elements are mixed siblings.
+## Règles d'écriture
 
-Active page detection in JS: matches `window.location.pathname.split('/').pop()` against each `<a href>`.
-
-## WordPress migration
-
-`Specs/` contains assets for migrating to WordPress — not part of the live site:
-- `autour-dune-mousse/` — a WordPress theme replicating the parchment design
-- `autour-dune-mousse-content.xml` — WP import file
-- `PROMPT-claude-in-chrome.md` — prompt for extracting page content via Claude in Chrome extension
-- `pages-wordpress.md` — generated Gutenberg blocks for each page
-
-## Design tokens
-
-| Variable | Value | Usage |
-|---|---|---|
-| `--fond` | `#f6eee3` | Page background (parchment) |
-| `--texte` | `#35282C` | Body text |
-| `--accent` | `#DBA472` | Links hover, em, separators |
-| `--secondaire` | `#F9D0AE` | Subtle borders, hr |
-| `--surface` | `rgba(255,255,255,0.9)` | `.content-card` background |
+Pas de tiret cadratin. Pas de phrase ni de titre coupé en deux par un deux-points. Ne rien inventer sur les personnes. Une note de marge a toujours sa source. Fond blanc, pas de carte, pas de mouvement perpétuel, tout reste lisible sans JavaScript et sans animation.

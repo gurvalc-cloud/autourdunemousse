@@ -1,0 +1,4 @@
+# GitHub Pages publie tout le dépôt, sauf ce qui commence par _ et ce qui est nommé ici.
+title: Autour d'une mousse
+include: [".well-known"]
+exclude: [CLAUDE.md, README.md, package.json, server.py, Specs]

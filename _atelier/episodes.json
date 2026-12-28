@@ -1,0 +1,332 @@
+{
+ "i": {
+  "n": "I",
+  "page": "episode-i.html",
+  "titre": "Installez-vous",
+  "video": "cOMCyqggbQY",
+  "sortie": "2026-01-08",
+  "duree": 1657,
+  "nomVideo": "Autour d'une mousse, épisode I, Installez-vous",
+  "resume": "Le premier soir. On s'assoit, on goûte, on parle de voyages, de cultures et de tout ce que la bière raconte sur le monde.",
+  "epoque": "un soir d'hiver",
+  "age": 1,
+  "chapitres": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    53,
+    "Présentation"
+   ],
+   [
+    122,
+    "La niche brassicole de YouTube"
+   ],
+   [
+    192,
+    "Les liens de la bière en Asie"
+   ],
+   [
+    615,
+    "La consommation d'alcool chez les jeunes"
+   ],
+   [
+    763,
+    "Les aléas de la fabrication de la bière"
+   ],
+   [
+    1173,
+    "La meilleure bière de clodo"
+   ],
+   [
+    1260,
+    "L'histoire de la Kriek"
+   ],
+   [
+    1367,
+    "Les bières d'abbaye"
+   ],
+   [
+    1530,
+    "Futurs épisodes"
+   ],
+   [
+    1581,
+    "Conclusion"
+   ],
+   [
+    1638,
+    "Fin"
+   ]
+  ],
+  "dessin": "verre1",
+  "affiche": "guru-bhai-et-hale",
+  "rang": 1
+ },
+ "ii": {
+  "n": "II",
+  "page": "episode-ii.html",
+  "titre": "La nature transformée en culture",
+  "video": "66AEBRyk_3s",
+  "sortie": "2026-01-19",
+  "duree": 1098,
+  "nomVideo": "Autour d'une mousse, épisode II, L'incendie",
+  "resume": "Une nuit, une bière corse et une question. Comment quatre ingrédients si simples donnent-ils un monde entier ?",
+  "epoque": "il y a treize mille ans",
+  "age": 13000,
+  "chapitres": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    53,
+    "Présentation"
+   ],
+   [
+    180,
+    "Retour sur l'épisode I et suite"
+   ],
+   [
+    320,
+    "Autour d'un incendie"
+   ],
+   [
+    376,
+    "Les nouveautés"
+   ],
+   [
+    495,
+    "Suite, l'épisode III"
+   ],
+   [
+    550,
+    "Les brasseries et distilleries"
+   ],
+   [
+    587,
+    "Podcasts sur la bière... et le coca ?"
+   ],
+   [
+    780,
+    "Différences avec les autres pays"
+   ],
+   [
+    833,
+    "L'export de la bière à l'étranger"
+   ],
+   [
+    999,
+    "Les dry days à l'étranger"
+   ],
+   [
+    1030,
+    "Conclusion"
+   ]
+  ],
+  "dessin": "verre2",
+  "affiche": "toile/cabinet",
+  "rang": 2,
+  "cadre": "60% 80%"
+ },
+ "iii": {
+  "n": "III",
+  "page": "episode-iii.html",
+  "titre": "À la source",
+  "video": "-TadM467o04",
+  "sortie": "2026-01-24",
+  "duree": 2244,
+  "nomVideo": "Autour d'une mousse, épisode III, Brasserie des Trévires",
+  "resume": "À Lamorteau, en Gaume, Yves Cornerotte met du cognac dans une bière belge. On parle de territoire, de choix et de ce qui se transmet.",
+  "epoque": "il y a deux mille ans",
+  "age": 2000,
+  "chapitres": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    60,
+    "Présentation"
+   ],
+   [
+    94,
+    "Ce que ta bière t'apprend sur ta maîtrise"
+   ],
+   [
+    143,
+    "Qu'est-ce que ta bière communique"
+   ],
+   [
+    258,
+    "L'itération et la passion"
+   ],
+   [
+    340,
+    "Une bière oui... mais belge !"
+   ],
+   [
+    507,
+    "Ton intégration dans l'écosystème brassicole"
+   ],
+   [
+    610,
+    "Un lubrifiant social qui a fait ses preuves"
+   ],
+   [
+    678,
+    "A beer a day keeps the doctor away"
+   ],
+   [
+    797,
+    "Les levures sauvages"
+   ],
+   [
+    858,
+    "L'évolution et la veille brassicole"
+   ],
+   [
+    950,
+    "Bières fortes (et de Noël)"
+   ],
+   [
+    1245,
+    "Guinness et autres bières de grande distribution"
+   ],
+   [
+    1480,
+    "L'héritage (futur) de la bière"
+   ],
+   [
+    1626,
+    "La suite"
+   ],
+   [
+    1746,
+    "Les accords et l'évolution gustative"
+   ],
+   [
+    1913,
+    "Redonner des notes de noblesse"
+   ],
+   [
+    2015,
+    "On triche sur le concept. Oups."
+   ],
+   [
+    2106,
+    "Conclusion"
+   ],
+   [
+    2232,
+    "Fin"
+   ]
+  ],
+  "dessin": "verre3",
+  "affiche": "brasserie-des-trevires",
+  "rang": 3
+ },
+ "iv": {
+  "n": "IV",
+  "page": "episode-iv.html",
+  "titre": "La deuxième vie",
+  "video": "w595E60RFc4",
+  "sortie": "2026-04-15",
+  "duree": 1369,
+  "nomVideo": "Autour d'une mousse, épisode IV, Micro-Brasserie du Chaudron",
+  "resume": "Près de Toul, Alain brasse depuis dix-neuf ans avec du pain rassis et des chaudrons récupérés au lycée.",
+  "epoque": "il y a quatre mille ans",
+  "age": 4000,
+  "chapitres": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    57,
+    "Présentation"
+   ],
+   [
+    85,
+    "Le parcours d'Alain"
+   ],
+   [
+    174,
+    "150 litres de nectar"
+   ],
+   [
+    182,
+    "1998, le commencement"
+   ],
+   [
+    264,
+    "Les premières micro-brasseries"
+   ],
+   [
+    294,
+    "2005, début de l'aventure"
+   ],
+   [
+    460,
+    "2006, les cuisinières"
+   ],
+   [
+    488,
+    "2007, premières ventes"
+   ],
+   [
+    552,
+    "La Walburge"
+   ],
+   [
+    603,
+    "2009, la bière au pain"
+   ],
+   [
+    874,
+    "Depuis 2010, un rythme de croisière"
+   ],
+   [
+    921,
+    "Don't fix what ain't broken"
+   ],
+   [
+    1087,
+    "Les aléas de la bière"
+   ],
+   [
+    1268,
+    "Conclusion"
+   ],
+   [
+    1335,
+    "Concert !"
+   ]
+  ],
+  "dessin": "verre4",
+  "affiche": "porte-du-chaudron",
+  "rang": 4,
+  "cadre": "50% 34%"
+ },
+ "v": {
+  "n": "V",
+  "rang": 5,
+  "page": "le-script.html#feuillet-7",
+  "titre": "La Troliotte",
+  "resume": "Une ferme de Meurthe-et-Moselle, un château d'eau allongé, et un homme de la terre qui brasse sa propre orge.",
+  "epoque": "une moisson",
+  "age": 1.5,
+  "dessin": "grain"
+ },
+ "vi": {
+  "n": "VI",
+  "rang": 6,
+  "page": "le-script.html#feuillet-8",
+  "titre": "Au cœur, le cuivre",
+  "resume": "À Saint-Nicolas-de-Port, une cathédrale de béton, de verre et d'acier. Jacques l'alchimiste, Éric le gardien, et trente-trois litres.",
+  "epoque": "1931",
+  "age": 95,
+  "dessin": "ecume"
+ }
+}

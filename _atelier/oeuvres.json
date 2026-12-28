@@ -1,0 +1,17 @@
+[
+ {"nom":"cabinet","phrase":"Voilà, le comptoir est installé.","lien":"le-script.html#feuillet-3","foyer":[0.74,0.95],"foyerHaut":[0.40,1],
+  "alt":"Le comptoir d'Autour d'une mousse un soir de tournage, une lampe à filament, un tapis de bar Hopstore, un chandelier et des tableaux sur un mur doré",
+  "construction":[[-0.10,0.735,1.08,0.905],[-0.06,0.50,1.08,0.50],[0.382,-0.08,0.382,1.06],[0.618,-0.08,0.618,1.06],[-0.04,1.04,1.04,-0.06],[0.345,0.60,0.115],[0.345,0.60,0.235]]},
+ {"nom":"moretti","phrase":"Depuis une machine à écrire, au terrain.","lien":"le-script.html","foyer":[0.45,0.7],"foyerHaut":[0.47,0.8],
+  "alt":"La machine à écrire Moretti blanche et bleue de Guru Bhai, une feuille blanche engagée dans le rouleau, une seule touche rouge au clavier",
+  "construction":[[-0.10,0.565,1.10,0.565],[0.30,1.12,0.14,-0.10],[0.68,1.12,0.83,-0.10],[0.485,-0.08,0.485,1.08],[-0.05,-0.05,1.05,1.05],[0.80,0.725,0.040],[0.485,0.62,0.30]]},
+ {"nom":"cuivres","phrase":"Avec, au cœur, le cuivre.","lien":"le-script.html#feuillet-8","foyer":[0.30,0.6],"foyerHaut":[0.40,0.8],
+  "alt":"Les cuves de cuivre de l'ancienne brasserie de Saint-Nicolas-de-Port devant ses grandes verrières à losanges jaunes",
+  "construction":[[-0.08,0.47,1.08,0.47],[0.44,-0.10,0.44,1.08],[-0.06,1.02,0.44,0.10],[1.06,1.02,0.44,0.10],[0.44,0.86,0.29],[0.44,0.86,0.40],[0.115,0.205,0.055]]},
+ {"nom":"les-deux","phrase":"Une mousse. Une table ronde. La quête du pluriel.","lien":"le-script.html#feuillet-9","foyer":[0.42,0.6],"foyerHaut":[0.44,0.7],
+  "alt":"Hale et Guru Bhai à table sous les arbres, éclairés par une bougie, un micro et des verres de bière posés entre eux",
+  "construction":[[-0.08,0.62,1.08,0.62],[0.47,-0.08,0.47,1.08],[-0.05,1.04,0.47,0.36],[1.05,1.04,0.47,0.36],[0.47,0.55,0.16],[0.47,0.55,0.30],[0.47,0.55,0.44]]},
+ {"nom":"foudres","phrase":"Le temps et l'espace.","lien":"cabinet.html","foyer":[0.62,0.6],"foyerHaut":[0.78,0.6],
+  "alt":"Une rangée de grands foudres de bois numérotés dans une cave d'Alsace, qui rapetissent vers le fond",
+  "construction":[[1.08,-0.16,0.14,0.42],[1.08,1.10,0.14,0.42],[0.14,-0.08,0.14,1.08],[-0.08,0.42,1.08,0.42],[0.565,0.49,0.105],[0.39,0.47,0.075],[0.14,0.42,0.03]]}
+]

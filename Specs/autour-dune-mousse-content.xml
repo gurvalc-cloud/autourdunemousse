@@ -17,7 +17,7 @@
     <wp:author>
         <wp:author_id>1</wp:author_id>
         <wp:author_login><![CDATA[gurubhai]]></wp:author_login>
-        <wp:author_email><![CDATA[gurval.c@gmail.com]]></wp:author_email>
+        <wp:author_email><![CDATA[c@gurval.com]]></wp:author_email>
         <wp:author_display_name><![CDATA[Guru Bhai]]></wp:author_display_name>
         <wp:author_first_name><![CDATA[Guru]]></wp:author_first_name>
         <wp:author_last_name><![CDATA[Bhai]]></wp:author_last_name>
@@ -209,7 +209,7 @@
         <content:encoded><![CDATA[
 <!-- wp:heading {"level":1} --><h1>Contact</h1><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Pour prendre une mousse autour d'une question inconfortable&nbsp;:</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="mailto:gurval.c@gmail.com">gurval.c@gmail.com</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="mailto:c@gurval.com">c@gurval.com</a></p><!-- /wp:paragraph -->
 ]]></content:encoded>
         <wp:post_id>3</wp:post_id>
         <wp:post_date><![CDATA[2026-01-01 10:00:00]]></wp:post_date>

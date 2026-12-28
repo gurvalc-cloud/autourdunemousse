@@ -1,0 +1,20 @@
+# Autour d'une mousse. Les moteurs de recherche sont les bienvenus.
+# Une IA peut ouvrir une page quand un lecteur le lui demande. Elle ne peut pas s'en nourrir pour s'entraîner.
+# Droits réservés : article L122-5-3 du Code de la propriété intellectuelle, https://autourdunemousse.fr/mentions-legales.html#droits
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-Training
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: ElevenlabsCrawler
+User-agent: Reflectionbot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://autourdunemousse.fr/sitemap.xml

@@ -568,6 +568,11 @@ def liens_vers_le_francais(t, L):
     return re.sub(r'href="([\w-]+)\.html([^"]*)"', une, t)
 
 
+def depuis_la_racine(t):
+    """GitHub sert la page 404 à l'adresse demandée, à n'importe quelle profondeur. Ses chemins partent donc tous de la racine."""
+    return re.sub(r'\b(href|src)="(?!https?:|mailto:|data:|#|/)(?:\./)?([^"]*)"', r'\1="/\2"', t)
+
+
 def main():
     if sys.argv[1:2] == ['manque']:
         noms = sys.argv[3:] or None
@@ -595,6 +600,8 @@ def main():
                 t = liens_vers_le_francais(traduit(t, DICOS[L], {}), L)
             else:
                 Arbre(t)  # vérifie que toutes les balises se ferment
+                if nom == '404':
+                    t = depuis_la_racine(t)
             url = SITE + LANGUES[L]['dossier'] + ('' if nom == 'index' else nom + '.html')
             (dossier / f'{nom}.html').write_text(typo(lettres.remplit(t, url), L), 'utf8')
         print(f'{L:4}{len(noms)} pages')

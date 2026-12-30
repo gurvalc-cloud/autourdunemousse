@@ -756,5 +756,24 @@
    ]
   ],
   "auteur": "à préciser"
+ },
+ "mesa": {
+  "alt": "Une table ronde en mosaïque dans un jardin au soleil, un chandelier d'argent à trois branches sans bougies, une allumette debout, une bouteille ambrée, un verre de bière du Musée français de la brasserie et un cigare posé sur une feuille dorée",
+  "titre": "La table",
+  "mot": "Chacun apporte sa lumière.",
+  "fichiers": [
+   [
+    "mesa-1400.webp",
+    1400,
+    788
+   ],
+   [
+    "mesa-700.webp",
+    700,
+    394
+   ]
+  ],
+  "annee": 2026,
+  "mois": 6
  }
 }

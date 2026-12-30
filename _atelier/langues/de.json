@@ -157,8 +157,8 @@
 "« Chute brutale de température (difficile, il fait chaud ici). »": "„Rascher Temperatursturz (schwierig, es ist heiß hier).“",
 "Il descend pour s'élever.": "Er steigt hinab, um aufzusteigen.",
 "Pune": "Pune",
-"EXT. DIX RUES, LA MÊME SOIF.": "AUSSEN. ZEHN STRASSEN, DERSELBE DURST.",
-"Dix comptoirs, dix symboles": "Zehn Tresen, zehn Symbole",
+"EXT. ONZE RUES, LA MÊME SOIF.": "AUSSEN. ELF STRASSEN, DERSELBE DURST.",
+"Onze comptoirs, onze symboles": "Elf Tresen, elf Symbole",
 "Les drapeaux en haut de la page ne sont pas là pour faire joli. Chacun porte un symbole, et chaque lieu a son arbre. Partout, quelqu'un a fini par poser une table dessous.": "Die Flaggen oben auf der Seite sind nicht zur Zierde da. Jede trägt ein Symbol, und jeder Ort hat seinen Baum. Überall hat am Ende jemand einen Tisch darunter gestellt.",
 "Lorraine": "Lothringen",
 "Trois alérions, des oiseaux sans bec ni pattes. La légende dit qu'une seule flèche en traversa trois, au siège de Jérusalem.": "Drei Alérions, Vögel ohne Schnabel und Füße. Der Legende nach durchbohrte ein einziger Pfeil drei von ihnen, bei der Belagerung von Jerusalem.",
@@ -698,7 +698,7 @@
 "Gravure d'un bar en bois nommé Autour d'une mousse, abrité par un immense banian, au bord de la mer": "Gravur einer Holzbar namens Autour d'une mousse unter einem riesigen Banyan, am Meer",
 "Le comptoir rêvé": "Der erträumte Tresen",
 "Il n'existe pas encore. L'arbre, si.": "Es gibt ihn noch nicht. Den Baum schon.",
-"Dix comptoirs, dix arbres": "Zehn Tresen, zehn Bäume",
+"Onze comptoirs, onze arbres": "Elf Tresen, elf Bäume",
 "Le symbole de chaque drapeau, et l'arbre qui va avec.": "Das Symbol jeder Flagge, und der Baum dazu.",
 "C'est la matérialisation de l'esprit, et qu'est-ce qu'on en fait ?": "Es ist der Geist, der Materie wird, und was machen wir daraus?",
 "PLAN LARGE. PERSONNE NE PRÉSIDE.": "TOTALE. NIEMAND SITZT VOR.",
@@ -903,5 +903,8 @@
 "Chez moi, un objet a changé de métier.": "Bei mir hat ein Gegenstand den Beruf gewechselt.",
 "J'ajoute un feuillet au script.": "Ich füge dem Skript ein Blatt hinzu.",
 "Il restait un clou. Voici une photo, je la joins à ce mail.": "Ein Nagel war noch frei. Hier ist ein Foto, es hängt an dieser Mail.",
-"J'arrive de [un lieu], et je prends place.": "Ich komme aus [ein Ort], und ich nehme Platz."
+"J'arrive de [un lieu], et je prends place.": "Ich komme aus [ein Ort], und ich nehme Platz.",
+"Cuba": "Kuba",
+"Une étoile seule. Un poète l'a dessinée en 1849 à New York, loin de l'île. Il a fallu plus de cinquante ans pour la hisser.": "Ein einzelner Stern. Ein Dichter hat ihn 1849 in New York gezeichnet, weit weg von der Insel. Es dauerte mehr als fünfzig Jahre, bis man ihn hissen konnte.",
+"La ceiba. À La Havane, un jour par an, on en fait trois fois le tour en silence.": "Die Ceiba. In Havanna geht man an einem Tag im Jahr dreimal schweigend um sie herum."
 }

@@ -157,8 +157,8 @@
 "« Chute brutale de température (difficile, il fait chaud ici). »": "“Sudden drop in temperature (difficult, it is hot here).”",
 "Il descend pour s'élever.": "It comes down in order to rise.",
 "Pune": "Pune",
-"EXT. DIX RUES, LA MÊME SOIF.": "EXT. TEN STREETS, THE SAME THIRST.",
-"Dix comptoirs, dix symboles": "Ten bars, ten symbols",
+"EXT. ONZE RUES, LA MÊME SOIF.": "EXT. ELEVEN STREETS, THE SAME THIRST.",
+"Onze comptoirs, onze symboles": "Eleven bars, eleven symbols",
 "Les drapeaux en haut de la page ne sont pas là pour faire joli. Chacun porte un symbole, et chaque lieu a son arbre. Partout, quelqu'un a fini par poser une table dessous.": "The flags at the top of the page are not there to look pretty. Each one carries a symbol, and each place has its tree. Everywhere, someone ended up putting a table under it.",
 "Lorraine": "Lorraine",
 "Trois alérions, des oiseaux sans bec ni pattes. La légende dit qu'une seule flèche en traversa trois, au siège de Jérusalem.": "Three alerions, birds with no beak and no feet. Legend says a single arrow went through three of them, at the siege of Jerusalem.",
@@ -698,7 +698,7 @@
 "Gravure d'un bar en bois nommé Autour d'une mousse, abrité par un immense banian, au bord de la mer": "An engraving of a wooden bar named Autour d'une mousse, sheltered by an immense banyan, by the sea",
 "Le comptoir rêvé": "The bar we dream of",
 "Il n'existe pas encore. L'arbre, si.": "It does not exist yet. The tree does.",
-"Dix comptoirs, dix arbres": "Ten bars, ten trees",
+"Onze comptoirs, onze arbres": "Eleven bars, eleven trees",
 "Le symbole de chaque drapeau, et l'arbre qui va avec.": "The symbol on each flag, and the tree that goes with it.",
 "C'est la matérialisation de l'esprit, et qu'est-ce qu'on en fait ?": "It is the spirit made matter, and what do we do with it?",
 "PLAN LARGE. PERSONNE NE PRÉSIDE.": "WIDE SHOT. NOBODY AT THE HEAD OF THE TABLE.",
@@ -903,5 +903,8 @@
 "Chez moi, un objet a changé de métier.": "In my home, an object changed jobs.",
 "J'ajoute un feuillet au script.": "I am adding a sheet to the script.",
 "Il restait un clou. Voici une photo, je la joins à ce mail.": "There was one nail left. Here is a photograph, attached to this mail.",
-"J'arrive de [un lieu], et je prends place.": "I come from [a place], and I am taking a seat."
+"J'arrive de [un lieu], et je prends place.": "I come from [a place], and I am taking a seat.",
+"Cuba": "Cuba",
+"Une étoile seule. Un poète l'a dessinée en 1849 à New York, loin de l'île. Il a fallu plus de cinquante ans pour la hisser.": "A single star. A poet drew it in New York in 1849, far from the island. It took more than fifty years to raise it.",
+"La ceiba. À La Havane, un jour par an, on en fait trois fois le tour en silence.": "The ceiba. In Havana, one day a year, people walk around it three times in silence."
 }

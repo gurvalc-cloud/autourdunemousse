@@ -18,7 +18,7 @@ ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent
 SITE = 'https://autourdunemousse.fr/'
 CHAINE = 'https://www.youtube.com/channel/UC-pqu9MZR3GnC4624_7odCg'
-MAJ = '2026-12-28'
+MAJ = '2026-12-30'
 
 lire = lambda nom: json.loads((ICI / nom).read_text('utf8'))
 PHOTOS, DESSINS, OEUVRES, EPISODES = lire('photos.json'), lire('dessins.json'), lire('oeuvres.json'), lire('episodes.json')
@@ -35,6 +35,7 @@ LANGUES = {
     'mr': dict(dossier='mr/', lang='mr', nom='मराठी', locale='mr_IN'),
     'kok': dict(dossier='kok/', lang='kok', nom='कोंकणी', locale='kok_IN'),
     'fon': dict(dossier='fon/', lang='fon', nom='Fɔngbè', locale='fon_BJ'),
+    'cu': dict(dossier='cu/', lang='es-CU', nom='Cubano', locale='es_CU'),
 }
 
 
@@ -156,10 +157,15 @@ def comptoirs(r=''):
     return f'<ul class="comptoirs">{lignes}</ul>'
 
 
-def toile(r=''):
-    o = OEUVRES[0]
+def oeuvres(nom=''):
+    """Les toiles de l'accueil, ou la seule qu'une page demande."""
+    return [o for o in OEUVRES if (o['nom'] == nom if nom else not o.get('reservee'))]
+
+
+def toile(r='', nom=''):
+    o = oeuvres(nom)[0]
     fichiers = lambda n: (f'{r}assets/toile/{n}-1800.webp', f'{r}assets/toile/{n}-1000.webp 1000w, {r}assets/toile/{n}-1800.webp 1800w')
-    donnees = [dict(o, src=fichiers(o['nom'])[0], srcset=fichiers(o['nom'])[1], traits=f'{r}assets/toile/{o["nom"]}.json') for o in OEUVRES]
+    donnees = [dict(o, src=fichiers(o['nom'])[0], srcset=fichiers(o['nom'])[1], traits=f'{r}assets/toile/{o["nom"]}.json') for o in oeuvres(nom)]
     s, ss = fichiers(o['nom'])
     f, g = o['foyer'], o['foyerHaut']
     return (f'<div class="toile" data-toile style="--foyer:{f[0]:.0%} {f[1]:.0%};--foyer-haut:{g[0]:.0%} {g[1]:.0%}"><img src="{s}" srcset="{ss}" sizes="(max-width:820px) 94vw, 62vw" width="1800" height="1013" alt="{e(o["alt"])}" fetchpriority="high">'
@@ -190,20 +196,35 @@ def langues(nom, L):
         if k == L:
             sortie.append(f'<span {attributs} aria-current="true">{corps}</span>')
             continue
-        if nom not in PAGES_PAR_LANGUE[k]:
+        if nom not in PAGES_PAR_LANGUE[k] and k not in SEULES:
             attributs = attributs.replace('class="drapeau"', 'class="drapeau absent"')
         sortie.append(f'<a {attributs} hreflang="{l["lang"]}" href="{adresse(nom, L, k)}">{corps}</a>')
     return f'<nav class="langues" aria-label="Langue">{"".join(sortie)}</nav>'
 
 
-def rouleau(nom):
+def ancres(p):
+    """Le menu d'une version qui tient en une page : ses propres chapitres."""
+    return [tuple(x.strip().split(' ', 1)) for x in p['menu'].split('|')]
+
+
+def rouleau(nom, p):
+    if p.get('menu'):
+        lignes = ''.join(f'<li><span translate="no"></span><a href="#{a}">{t}</a></li>' for a, t in ancres(p))
+        return f'<details class="rouleau" data-rouleau><summary>Chapitres</summary><ol>{lignes}</ol></details>'
     lignes = ''.join(f'<li><span translate="no">{RANGS.get(n, "")}</span><a href="{n}.html"{" aria-current=" + chr(34) + "page" + chr(34) if n == nom else ""}>{t}</a></li>' for n, t in MENU)
     return f'<details class="rouleau" data-rouleau><summary>Chapitres</summary><ol>{lignes}</ol></details>'
 
 
-def pied(nom, L, r=''):
+def pied(nom, L, r, p):
     liens = lambda L: ''.join(f'<li><a href="{a}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if a.startswith("http") else ""}>{t}</a></li>' for a, t in L)
     mots = [f'<a href="{adresse(nom, L, k)}" lang="{l["lang"]}" hreflang="{l["lang"]}">{l["nom"]}</a>' if k != L else f'<span aria-current="true">{l["nom"]}</span>' for k, l in LANGUES.items() if PAGES_PAR_LANGUE.get(k)]
+    if p.get('menu'):
+        moitie = [(f'#{a}', t) for a, t in ancres(p)]
+        colonnes = (f'<ul>{liens(moitie[:3])}</ul><ul>{liens(moitie[3:])}</ul>'
+                    f'<ul>{liens([(CHAINE, "La chaîne YouTube, en français"), ("https://gurval.com/", "gurval.com"), ("mentions-legales.html", "Mentions, vie privée, cookies")])}<li><button type="button" data-gerer-cookies>Gérer les cookies</button></li></ul></div>')
+        sante = "<p class=\"sante\">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Fumer tue.</p></footer>"
+        return ('<footer class="pied"><div class="pied-grille"><div><strong translate="no">Autour d\'une mousse</strong><p>Pour celles et ceux qui pensent encore quand les réponses deviennent floues.</p></div>'
+                f'{colonnes}<p class="langues-mots" translate="no">{" · ".join(mots)}</p>{sante}')
     return ('<footer class="pied"><div class="pied-grille">'
             '<div><strong translate="no">Autour d\'une mousse</strong><p>Pour celles et ceux qui pensent encore quand les réponses deviennent floues.</p></div>'
             f'<ul>{liens([("episode-i.html", "Épisode I"), ("episode-ii.html", "Épisode II"), ("episode-iii.html", "Épisode III"), ("episode-iv.html", "Épisode IV")])}</ul>'
@@ -364,9 +385,9 @@ def typo(t, L):
 
 # ---------- Les pages ----------
 
-def charge_pages():
+def charge_pages(dossier='pages'):
     pages = {}
-    for f in sorted((ICI / 'pages').glob('*.html')):
+    for f in sorted((ICI / dossier).glob('*.html')):
         entete, corps = f.read_text('utf8').split('\n---\n', 1)
         pages[f.stem] = dict(l.split(' = ', 1) for l in entete.strip().splitlines()) | {'corps': corps}
     return pages
@@ -389,7 +410,8 @@ def pose(nom, corps, r):
         if quoi == 'lettre': return lettres.bloc(nom, reste)
         if quoi == 'video': return video(reste, r)
         if quoi == 'sommaire': return sommaire(reste, r)
-        if quoi in ('quete', 'mur', 'toile', 'comptoirs'): return globals()[quoi](r)
+        if quoi == 'toile': return toile(r, reste)
+        if quoi in ('quete', 'mur', 'comptoirs'): return globals()[quoi](r)
         raise SystemExit(f'Pièce inconnue dans {nom} : {quoi}')
     return PIECE.sub(une, corps)
 
@@ -428,7 +450,7 @@ def donnees_structurees(nom, p, url, L):
 
 def compose(nom, L):
     """Une page entière en français, avec les chemins et les liens de la langue demandée."""
-    p, l = dict(PAGES[nom]), LANGUES[L]
+    p, l = dict(pages_de(L)[nom]), LANGUES[L]
     if L == 'fr' and p.get('titre-fr'):
         p['titre'] = p['titre-fr']
     r = '../' if l['dossier'] else ''
@@ -444,18 +466,19 @@ def compose(nom, L):
     polices = ''.join(f'<link rel="preload" href="{r}assets/polices/{f}" as="font" type="font/woff2" crossorigin>' for f in POLICES[L])
     actif = lambda n: ' aria-current="page"' if n == nom else ''
     entete = (f'<header class="entete"><a class="enseigne" href="{"./" if nom != "index" else "#haut"}" translate="no">Autour d\'une mousse</a><nav aria-label="Pages principales">'
-              f'<a href="{"" if nom == "index" else "index.html"}#la-quete">La quête</a><a href="le-script.html"{actif("le-script")}>Le script</a><a href="cabinet.html"{actif("cabinet")}>Le cabinet</a><a href="constitution.html"{actif("constitution")}>La Constitution</a></nav></header>')
+              + (''.join(f'<a href="#{a}">{t}</a>' for a, t in ancres(p) if a not in ('espuma', 'ceiba')) + '</nav></header>' if p.get('menu') else
+              f'<a href="{"" if nom == "index" else "index.html"}#la-quete">La quête</a><a href="le-script.html"{actif("le-script")}>Le script</a><a href="cabinet.html"{actif("cabinet")}>Le cabinet</a><a href="constitution.html"{actif("constitution")}>La Constitution</a></nav></header>'))
     return (f'<!DOCTYPE html>\n<html lang="{l["lang"]}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<meta http-equiv="Content-Security-Policy" content="{POLITIQUE}">\n<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="{SITE}mentions-legales.html#droits">\n'
             f'<title>{p["titre"]}</title>\n<meta name="description" content="{e(p["description"])}">\n{robots}<link rel="canonical" href="{url}">\n{autres}\n'
             f'<meta property="og:type" content="{"article" if nom.startswith("episode") else "website"}"><meta property="og:site_name" content="Autour d\'une mousse"><meta property="og:locale" content="{l["locale"]}">'
             f'<meta property="og:title" content="{e(p["titre"])}"><meta property="og:description" content="{e(p["description"])}"><meta property="og:url" content="{url}">'
-            f'<meta property="og:image" content="{partage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(OEUVRES[0]["alt"])}"><meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta property="og:image" content="{partage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(oeuvres()[0]["alt"])}"><meta name="twitter:card" content="summary_large_image">\n'
             f'<meta name="theme-color" content="#fdfdfb"><link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon.webp" type="image/webp" sizes="any"><link rel="apple-touch-icon" href="{r}assets/icone-180.png">\n'
             f'{polices}\n<link rel="stylesheet" href="{r}styles.css?v={empreinte("styles.css")}">\n'
             f'<script>{ANIME}</script>\n'
             f'<script type="application/ld+json">{donnees_structurees(nom, p, url, L)}</script>\n</head>\n<body id="haut" class="{p.get("classe", "")}">\n'
-            f'<a class="saut" href="#contenu">Aller au texte</a>\n{entete}\n{langues(nom, L)}\n<main id="contenu">\n{corps.strip()}\n</main>\n{pied(nom, L, r)}\n{rouleau(nom)}\n{verre()}\n'
+            f'<a class="saut" href="#contenu">Aller au texte</a>\n{entete}\n{langues(nom, L)}\n<main id="contenu">\n{corps.strip()}\n</main>\n{pied(nom, L, r, p)}\n{rouleau(nom, p)}\n{verre()}\n'
             f'<script src="{r}scripts.js?v={empreinte("scripts.js")}" defer></script>\n' + (f'<script src="{r}assets/toile.js?v={empreinte("assets/toile.js")}" defer></script>\n' if peint else '')
             + f'<script src="{r}consentement.js?v={empreinte("consentement.js")}" defer></script>\n</body>\n</html>\n')
 
@@ -464,6 +487,7 @@ POLICES = {
     **{k: ['grenze-gotisch.woff2', 'grenze-400.woff2', 'moretti-du-gendarme.woff2'] for k in ('fr', 'qc', 'en', 'de', 'lb')},
     'fon': ['livre-du-benin.woff2', 'grenze-gotisch.woff2', 'moretti-du-gendarme.woff2', 'moretti-du-gendarme-fon.woff2'],
     'mr': ['jaini-titres.woff2', 'tiro-devanagari.woff2', 'grenze-gotisch.woff2'], 'kok': ['jaini-titres.woff2', 'tiro-devanagari.woff2', 'grenze-gotisch.woff2'],
+    'cu': ['grenze-gotisch.woff2', 'grenze-400.woff2', 'moretti-du-gendarme.woff2', 'moretti-du-gendarme-fon.woff2'],
     'vi': ['grenze-gotisch.woff2', 'grenze-gotisch-vi.woff2', 'grenze-400.woff2', 'grenze-vi.woff2', 'xanh-mono.woff2'], 'zh': ['ma-shan-zheng-titres.woff2', 'grenze-gotisch.woff2'],
 }
 
@@ -471,13 +495,20 @@ POLICES = {
 # Le québécois part du français, son dictionnaire ne contient que ce qui change.
 PARTIELLES = {'qc': None}
 
+# Cuba tient en une seule page, écrite pour elle dans _atelier/pages/cu/. Son drapeau y mène depuis tout le site, jamais grisé.
+SEULES = {'cu': charge_pages('pages/cu')}
+
+
+def pages_de(L):
+    return SEULES.get(L) or PAGES
+
 
 def manques(L, noms=None):
     """Ce qui reste à traduire. Le québécois part du français, son dictionnaire ne contient que ce qui change."""
     if L in PARTIELLES:
         return [n for n in noms or PAGES if PARTIELLES[L] and n not in PARTIELLES[L]]
     dico, manque = DICOS[L], {}
-    for nom in noms or PAGES:
+    for nom in noms or pages_de(L):
         traduit(compose(nom, L), dico, manque)
     return list(manque)
 
@@ -526,7 +557,7 @@ def mesure_les_langues():
     """Une page existe dans une langue quand aucune phrase n'y manque."""
     for L, dico in DICOS.items():
         if dico:
-            PAGES_PAR_LANGUE[L] = [n for n in PAGES if not manques(L, [n])]
+            PAGES_PAR_LANGUE[L] = [n for n in pages_de(L) if not manques(L, [n])]
 
 
 def liens_vers_le_francais(t, L):

@@ -18,22 +18,29 @@ Aucune dépendance, seulement la bibliothèque standard de Python.
 | Fichier | Rôle |
 |---|---|
 | `_atelier/pages/*.html` | Le texte français de chaque page. En-tête `titre`, `court`, `classe`, `description`, puis `---`, puis le corps. |
+| `_atelier/pages/cu/index.html` | La version cubaine, une seule page écrite pour elle. Le texte est en français ici, `langues/cu.json` le traduit. Son en-tête `menu` donne ses ancres. |
 | `_atelier/lettres.py` | Une lettre à compléter par page, et la consigne donnée aux IA. Tout arrive à c@gurval.com. |
 | `_atelier/episodes.json` | Vidéos, dates, chapitres. Ajouter un épisode, c'est ajouter une entrée et une page. |
 | `_atelier/photos.json`, `cabinet.json` | Légendes, textes alternatifs, ordre du mur. |
 | `_atelier/drapeaux.py` | Drapeaux et emblèmes, leur symbole, l'arbre du lieu. |
 | `_atelier/langues/*.json` | Dictionnaires français vers chaque langue. |
 | `_atelier/polices.py` | Réduit les polices marathi, konkani et chinoise aux signes employés. À relancer quand ces textes changent (demande fonttools et brotli). |
-| `_atelier/moretti_fon.py` | Fabrique les lettres du fon (ɖ, ɛ, ɔ, les tons) avec celles de la Moretti (demande fonttools, brotli et skia-pathops). |
+| `_atelier/moretti_fon.py` | Fabrique les lettres du fon (ɖ, ɛ, ɔ, les tons) et de l'espagnol (ñ, ¿, ¡, á, í, ó, ú) avec celles de la Moretti (demande fonttools, brotli et skia-pathops). |
 | `styles.css`, `scripts.js`, `consentement.js`, `assets/toile.js` | Une feuille de style, les gestes de la page, la mesure d'audience, la toile qui se peint. Sur téléphone (`LEGER`), une peinture allégée, sinon Safari ferme la page. |
 
-Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}`, `{{chaine}}`, `{{r}}` (chemin vers la racine). Ce qui est entre `{{fr}}` et `{{/fr}}`, un `titre-fr`, ou une photo notée `fr:nom` dans `cabinet.json` n'existe que dans la version française, sans rien à traduire.
+Dans une page : `{{photo nom}}`, `{{dessin nom}}`, `{{lettre}}`, `{{video i}}`, `{{sommaire i}}`, `{{quete}}`, `{{mur}}`, `{{comptoirs}}`, `{{toile}}` (ou `{{toile nom}}` pour une œuvre notée `reservee` dans `oeuvres.json`, qui ne passe jamais à l'accueil), `{{chaine}}`, `{{r}}` (chemin vers la racine). Ce qui est entre `{{fr}}` et `{{/fr}}`, un `titre-fr`, ou une photo notée `fr:nom` dans `cabinet.json` n'existe que dans la version française, sans rien à traduire.
 
 ## Les langues
 
 Le français est la source. Une page n'existe dans une langue que si toutes ses phrases y sont traduites. Sinon son drapeau est grisé et mène à l'accueil de cette langue. L'ordre des drapeaux ne change jamais. Changer une phrase française demande de la retraduire partout, `manque` dit lesquelles.
 
-Le québécois part du français, son dictionnaire ne contient que ce qui change (`PARTIELLES` dans `generer.py`). Le luxembourgeois, le konkani et le fon n'ont que l'accueil et la lettre. Le fon (28/12/2026) vient d'une machine, contrôlé par retraduction, à faire relire. Ses consignes pour l'IA et ses mentions légales restent en français. Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
+Le québécois part du français, son dictionnaire ne contient que ce qui change (`PARTIELLES` dans `generer.py`). Le luxembourgeois, le konkani et le fon n'ont que l'accueil et la lettre. Le fon (28/12/2026) vient d'une machine, contrôlé par retraduction, à faire relire. Ses consignes pour l'IA et ses mentions légales restent en français.
+
+Cuba (30/12/2026) n'est pas une traduction du site. C'est une page à part (`SEULES` dans `generer.py`), son drapeau n'est jamais grisé. La photo `mesa` reste sur cette page. À faire relire par un Cubain.
+
+Ajouter une langue, c'est aussi ajouter son lieu dans `SYMBOLES` et changer les « Onze comptoirs » dans toutes les langues.
+
+Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
 
 ## Sécurité
 

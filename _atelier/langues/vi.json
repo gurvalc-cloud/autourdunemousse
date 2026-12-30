@@ -157,8 +157,8 @@
 "« Chute brutale de température (difficile, il fait chaud ici). »": "“Hạ nhiệt đột ngột (khó, ở đây trời nóng).”",
 "Il descend pour s'élever.": "Nó buông xuống để vươn lên.",
 "Pune": "Pune",
-"EXT. DIX RUES, LA MÊME SOIF.": "NGOẠI. MƯỜI CON PHỐ, CÙNG MỘT CƠN KHÁT.",
-"Dix comptoirs, dix symboles": "Mười quầy bar, mười biểu tượng",
+"EXT. ONZE RUES, LA MÊME SOIF.": "NGOẠI. MƯỜI MỘT CON PHỐ, CÙNG MỘT CƠN KHÁT.",
+"Onze comptoirs, onze symboles": "Mười một quầy bar, mười một biểu tượng",
 "Les drapeaux en haut de la page ne sont pas là pour faire joli. Chacun porte un symbole, et chaque lieu a son arbre. Partout, quelqu'un a fini par poser une table dessous.": "Những lá cờ ở đầu trang không phải để cho đẹp. Mỗi lá mang một biểu tượng, và mỗi nơi có cái cây của mình. Ở đâu cũng vậy, rồi sẽ có người kê một cái bàn dưới gốc.",
 "Lorraine": "Lorraine",
 "Trois alérions, des oiseaux sans bec ni pattes. La légende dit qu'une seule flèche en traversa trois, au siège de Jérusalem.": "Ba con alérion, loài chim không mỏ không chân. Truyền thuyết kể rằng một mũi tên duy nhất đã xuyên qua ba con, trong cuộc vây hãm Jerusalem.",
@@ -698,7 +698,7 @@
 "Gravure d'un bar en bois nommé Autour d'une mousse, abrité par un immense banian, au bord de la mer": "Tranh khắc một quán bar gỗ mang tên Autour d'une mousse, nép dưới một cây đa khổng lồ, bên bờ biển",
 "Le comptoir rêvé": "Quầy bar trong mơ",
 "Il n'existe pas encore. L'arbre, si.": "Nó chưa tồn tại. Cái cây thì có rồi.",
-"Dix comptoirs, dix arbres": "Mười quầy bar, mười cái cây",
+"Onze comptoirs, onze arbres": "Mười một quầy bar, mười một cái cây",
 "Le symbole de chaque drapeau, et l'arbre qui va avec.": "Biểu tượng của mỗi lá cờ, và cái cây đi cùng.",
 "C'est la matérialisation de l'esprit, et qu'est-ce qu'on en fait ?": "Đó là tinh thần hóa thành vật chất, và ta làm gì với nó?",
 "PLAN LARGE. PERSONNE NE PRÉSIDE.": "TOÀN CẢNH. KHÔNG AI NGỒI GHẾ CHỦ TỌA.",
@@ -903,5 +903,8 @@
 "Chez moi, un objet a changé de métier.": "Ở nhà tôi, có một đồ vật đã đổi nghề.",
 "J'ajoute un feuillet au script.": "Tôi thêm một tờ vào kịch bản.",
 "Il restait un clou. Voici une photo, je la joins à ce mail.": "Vẫn còn một chiếc đinh trống. Đây là một bức ảnh, tôi gửi kèm email này.",
-"J'arrive de [un lieu], et je prends place.": "Tôi đến từ [một nơi], và tôi ngồi vào bàn."
+"J'arrive de [un lieu], et je prends place.": "Tôi đến từ [một nơi], và tôi ngồi vào bàn.",
+"Cuba": "Cuba",
+"Une étoile seule. Un poète l'a dessinée en 1849 à New York, loin de l'île. Il a fallu plus de cinquante ans pour la hisser.": "Một ngôi sao đơn độc. Một nhà thơ vẽ nó năm 1849 ở New York, xa hòn đảo. Phải hơn năm mươi năm sau nó mới được kéo lên.",
+"La ceiba. À La Havane, un jour par an, on en fait trois fois le tour en silence.": "Cây gòn, người ở đó gọi là ceiba. Ở La Habana, mỗi năm một ngày, người ta lặng lẽ đi quanh cây ba vòng."
 }

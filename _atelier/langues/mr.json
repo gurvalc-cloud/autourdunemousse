@@ -157,8 +157,8 @@
 "« Chute brutale de température (difficile, il fait chaud ici). »": "“तापमान एकदम उतरवा (कठीण आहे, इथे गरम होतंय).”",
 "Il descend pour s'élever.": "तो खाली उतरतो, वर जाण्यासाठी.",
 "Pune": "पुणे",
-"EXT. DIX RUES, LA MÊME SOIF.": "बाहेर. दहा गल्ल्या, एकच तहान.",
-"Dix comptoirs, dix symboles": "दहा काउंटर, दहा प्रतीकं",
+"EXT. ONZE RUES, LA MÊME SOIF.": "बाहेर. अकरा गल्ल्या, एकच तहान.",
+"Onze comptoirs, onze symboles": "अकरा काउंटर, अकरा प्रतीकं",
 "Les drapeaux en haut de la page ne sont pas là pour faire joli. Chacun porte un symbole, et chaque lieu a son arbre. Partout, quelqu'un a fini par poser une table dessous.": "पानाच्या वरचे ध्वज शोभेसाठी नाहीत. प्रत्येकावर एक प्रतीक आहे, आणि प्रत्येक जागेला आपलं झाड आहे. सगळीकडे, कधीतरी कुणीतरी त्याच्याखाली टेबल मांडलंच.",
 "Lorraine": "लोरेन",
 "Trois alérions, des oiseaux sans bec ni pattes. La légende dit qu'une seule flèche en traversa trois, au siège de Jérusalem.": "तीन छोटे गरुड, चोच नाही, पाय नाहीत. दंतकथा सांगते, जेरुसलेमच्या वेढ्यात एकाच बाणानं तीन पक्षी वेधले.",
@@ -698,7 +698,7 @@
 "Gravure d'un bar en bois nommé Autour d'une mousse, abrité par un immense banian, au bord de la mer": "Autour d'une mousse नावाच्या लाकडी बारचं कोरीव चित्र, प्रचंड वडाखाली, समुद्रकाठी",
 "Le comptoir rêvé": "स्वप्नातला काउंटर",
 "Il n'existe pas encore. L'arbre, si.": "तो अजून अस्तित्वात नाही. झाड मात्र आहे.",
-"Dix comptoirs, dix arbres": "दहा काउंटर, दहा झाडं",
+"Onze comptoirs, onze arbres": "अकरा काउंटर, अकरा झाडं",
 "Le symbole de chaque drapeau, et l'arbre qui va avec.": "प्रत्येक ध्वजाचं प्रतीक, आणि त्याच्यासोबतचं झाड.",
 "C'est la matérialisation de l'esprit, et qu'est-ce qu'on en fait ?": "हे म्हणजे मनाला मिळालेलं मूर्त रूप, आणि आपण त्याचं काय करतो?",
 "PLAN LARGE. PERSONNE NE PRÉSIDE.": "लाँग शॉट. अध्यक्ष कुणीच नाही.",
@@ -903,5 +903,8 @@
 "Chez moi, un objet a changé de métier.": "माझ्या घरी एका वस्तूनं धंदा बदलला.",
 "J'ajoute un feuillet au script.": "पटकथेत माझं हे एक पान.",
 "Il restait un clou. Voici une photo, je la joins à ce mail.": "एक खिळा रिकामा होता. हा एक फोटो, या मेलसोबत जोडला आहे.",
-"J'arrive de [un lieu], et je prends place.": "माझं येणं [ठिकाण] इथून, आणि ही माझी जागा."
+"J'arrive de [un lieu], et je prends place.": "माझं येणं [ठिकाण] इथून, आणि ही माझी जागा.",
+"Cuba": "क्युबा",
+"Une étoile seule. Un poète l'a dessinée en 1849 à New York, loin de l'île. Il a fallu plus de cinquante ans pour la hisser.": "एकच तारा. १८४९ मध्ये एका कवीनं तो न्यूयॉर्कमध्ये काढला, बेटापासून दूर. तो फडकवायला पन्नासहून जास्त वर्षं लागली.",
+"La ceiba. À La Havane, un jour par an, on en fait trois fois le tour en silence.": "सेबा. हवानात वर्षातून एक दिवस लोक शांतपणे त्याच्याभोवती तीन फेऱ्या मारतात."
 }

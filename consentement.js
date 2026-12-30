@@ -14,6 +14,7 @@
     zh: ['如果你同意，我会用 Google Analytics 统计访问量，仅此而已。', '了解更多', '拒绝', '同意'],
     mr: ['तुझी संमती असेल, तर मी Google Analytics ने भेटी मोजतो. बाकी काहीही नाही.', 'अधिक जाणून घे', 'नकार', 'स्वीकार'],
     kok: ['तुजी मान्यताय आसल्यार हांव Google Analytics वरवीं भेटी मेजतां. दुसरें कांयच ना.', 'चड जाणून घे', 'न्हयकार', 'मान्य'],
+    es: ['Si estás de acuerdo, cuento las visitas con Google Analytics. Nada más.', 'Saber más', 'Rechazar', 'Aceptar'],
     fon: ['Avec ton accord, je compte les visites avec Google Analytics. Rien d’autre.', 'En savoir plus', 'Refuser', 'Accepter']
   };
   var l = (document.documentElement.lang || 'fr').toLowerCase(), t = TEXTES[l] || TEXTES[l.split('-')[0]] || TEXTES.fr;

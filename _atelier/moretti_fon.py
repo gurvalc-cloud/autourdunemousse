@@ -1,9 +1,9 @@
-"""Les lettres du fon que la Moretti n'a pas, faites avec les siennes.
+"""Les lettres du fon et de l'espagnol que la Moretti n'a pas, faites avec les siennes.
 
     python3 _atelier/moretti_fon.py      # écrit assets/polices/moretti-du-gendarme-fon.woff2
 
 Le ɔ est un c retourné, le ɛ un 3 retourné, le ɖ reçoit la queue du j, le ton montant et descendant est un accent
-circonflexe à l'envers. Demande fonttools, brotli et skia-pathops.
+circonflexe à l'envers. En espagnol, ¿ et ¡ sont le ? et le ! retournés, le tilde du ñ est une vague de la même encre. Demande fonttools, brotli et skia-pathops.
 """
 import os
 import pathops
@@ -74,6 +74,25 @@ def accent(c):
     return bouge(haut, 1, 0, 0, 1, -(x0 + x1) / 2, -y0)
 
 
+def vague(l=250, h=62, gras=62, n=24):
+    """Le tilde : une vague, plus maigre à ses deux bouts, comme sous une frappe."""
+    from math import cos, pi, sin
+    haut, bas = [], []
+    for i in range(n + 1):
+        t = i / n
+        x, y, g = (t - .5) * l, h * sin(2 * pi * t) * .5, gras * (.62 + .38 * sin(pi * t)) / 2
+        haut.append((x, y + g)); bas.append((x, y - g))
+    p = pathops.Path()
+    s = p.getPen()
+    s.moveTo(haut[0])
+    for q in haut[1:] + bas[::-1]:
+        s.lineTo(q)
+    s.closePath()
+    p.simplify()
+    x0, y0, _, _ = p.bounds
+    return bouge(p, 1, 0, 0, 1, 0, -y0)
+
+
 def ecrit():
     base = {c: lettre(c) for c in 'aeiouAEIOUdDgn'}
     sans_point = decoupe(base['i'], -200, -300, 900, 540)
@@ -115,6 +134,16 @@ def ecrit():
                 codes[ord(compose)] = nom
             else:
                 regles.append(f'sub u{ord(c):04X} u{ord(t):04X} by {nom};')
+
+    for c in 'nN':                                                       # ñ, Ñ
+        x0, _, x1, y1 = lettre(c).bounds
+        nom = unicodedata.normalize('NFC', c + '\u0303')
+        glyphes['u%04X' % ord(nom)] = unit(lettre(c), bouge(vague(), 1, 0, 0, 1, (x0 + x1) / 2, y1 + 62))
+        codes[ord(nom)] = 'u%04X' % ord(nom)
+    for c, envers in (('?', '¿'), ('!', '¡')):                            # la touche tournée d'un demi-tour, un peu sous la ligne
+        x0, y0, x1, y1 = lettre(c).bounds
+        glyphes['u%04X' % ord(envers)] = bouge(lettre(c), -1, 0, 0, -1, x0 + x1, y0 + y1 - 170)
+        codes[ord(envers)] = 'u%04X' % ord(envers)
 
     f = FontBuilder(1000, isTTF=True)
     f.setupGlyphOrder(list(glyphes))

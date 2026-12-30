@@ -28,6 +28,14 @@ HISTOIRE = ("Une histoire, autour d'une mousse", [
 LETTRES = {
     'index': HISTOIRE,
     'contact': HISTOIRE,
+    'cuba': ("Une histoire pour la sobremesa", [
+        "On a fini de manger, et personne ne se lève. J'arrive de [d'où tu viens].",
+        "Devant moi, [ton verre, ou ton cigare].",
+        "Cette histoire, je la tiens de [qui te l'a racontée]. Je la rends comme je l'ai reçue.",
+        "[l'histoire, comme elle vient]",
+        "Je la lirais à voix haute pour [un prénom, un visage].",
+        "Et maintenant qu'elle est écrite, qu'est-ce qu'on en fait ? [ton idée, ou rien]",
+        "Relue à voix haute, je la signe. [ton nom]"]),
     'episode-i': ("J'ai pris place, épisode I", [
         "J'ai pris place ce soir à votre table.",
         "Devant moi, [ton verre].",
@@ -106,7 +114,7 @@ def ferme(t):
 
 
 def bloc(nom, _=''):
-    objet, lignes = LETTRES[nom]
+    objet, lignes = LETTRES[_ or nom]
     e = lambda t: html.escape(t, quote=True)
     papier = ''.join(f'<p>{ouvre(html.escape(l, quote=False))}</p>' for l in lignes)
     ias = ''.join(f'<a data-ia="{cle}" href="@@{cle}@@" target="_blank" rel="noopener" translate="no">{n}</a>' for cle, n, _ in IA)

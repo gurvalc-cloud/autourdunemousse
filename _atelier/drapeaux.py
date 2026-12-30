@@ -1,7 +1,7 @@
 """Les drapeaux et les emblèmes du comptoir. Chacun porte un symbole, raconté dans SYMBOLES.
 
 Dessinés à la main dans un cadre de 30 sur 20. On prend le drapeau du lieu quand il existe (Lorraine, Québec, Californie,
-Bavière, Luxembourg au lion rouge, Vietnam, Bénin), sinon l'emblème du territoire : la jonque et le magnolia de Shanghai, la lampe du
+Bavière, Luxembourg au lion rouge, Vietnam, Bénin, Cuba), sinon l'emblème du territoire : la jonque et le magnolia de Shanghai, la lampe du
 Maharashtra, la lampe-arbre de Goa. Ce sont des dessins libres, pas les sceaux officiels. Celui de Shanghai
 (jonque, hélice, magnolia, 1990) est protégé par un règlement de la ville, qui interdit la publicité, on n'en garde que les symboles.
 """
@@ -65,11 +65,13 @@ DRAPEAUX = {
     'mr': cadre('<path fill="#4b1d3f" d="M0 0h30v20H0z"/><g fill="#f3a6b8">' + couronne(16, 'M0 0c-1-.7-1.200-1.700 0-2.700 1.200 1 1 2 0 2.700z', 7) + '</g>' + OR(LAMPE)),
     'kok': cadre('<path fill="#0b5f66" d="M0 0h30v20H0z"/><g fill="#9fd6a5">' + ''.join(f'<path transform="translate(15 10.500) rotate({a})" d="M0-7.200c-.9-1.600-.7-3.600 0-5.600.7 2 .9 4 0 5.600z"/>' for a in range(-150, 151, 25)) + '</g>' + OR(LAMPE_ARBRE)),
     'fon': cadre('<path fill="#008751" d="M0 0h12v20H0z"/><path fill="#fcd116" d="M12 0h18v10H12z"/><path fill="#e8112d" d="M12 10h18v10H12z"/>'),
+    'cu': cadre(f'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002590" d="M0 0h30v4H0zM0 8h30v4H0zM0 16h30v4H0z"/><path fill="#cc0d0d" d="M0 0v20l17.32-10z"/><path fill="#fff" d="{etoile(5.77, 10, 3.33)}"/>'),
 }
 
 # Ce que chaque symbole raconte, avec sa source : drapeaux du monde (FOTW), gouvernements du Québec, de Goa et de Shanghai,
-# parc historique de Sonoma, Historisches Lexikon Bayerns, loi luxembourgeoise du 23 juin 1972, La Nouvelle Tribune (Bénin).
-# Puis l'arbre du lieu : quebec.ca, Big Orange Landmarks, Craft Beer & Brewing, gfn.lu, seasia.co, CGTN, toit.in, Vikidia.
+# parc historique de Sonoma, Historisches Lexikon Bayerns, loi luxembourgeoise du 23 juin 1972, La Nouvelle Tribune (Bénin),
+# Wikipedia, Flag of Cuba (dessin de Miguel Teurbe Tolón et Narciso López, hissé le 20 mai 1902).
+# Puis l'arbre du lieu : quebec.ca, Big Orange Landmarks, Craft Beer & Brewing, gfn.lu, seasia.co, CGTN, toit.in, Vikidia, OnCuba.
 SYMBOLES = [
     ('fr', 'Lorraine', "Trois alérions, des oiseaux sans bec ni pattes. La légende dit qu'une seule flèche en traversa trois, au siège de Jérusalem.",
      "Le mirabellier. De l'or jaune, vendu au pied d'une brasserie de cuivre."),
@@ -91,4 +93,6 @@ SYMBOLES = [
      "Le cocotier. Ses feuilles entourent déjà la lampe."),
     ('fon', 'Bénin', "Vert, jaune, rouge. Et la jarre trouée du roi Guézo, qui ne garde l'eau que si toutes les mains viennent boucher les trous.",
      "Le baobab. Les anciens y racontent, les enfants y écoutent."),
+    ('cu', 'Cuba', "Une étoile seule. Un poète l'a dessinée en 1849 à New York, loin de l'île. Il a fallu plus de cinquante ans pour la hisser.",
+     "La ceiba. À La Havane, un jour par an, on en fait trois fois le tour en silence."),
 ]

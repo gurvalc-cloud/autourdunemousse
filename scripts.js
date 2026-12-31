@@ -61,6 +61,7 @@
   if (table) {
     var c = un('canvas', table), k = c.getContext('2d'), mots = un('[data-table-mots]'), MOIS = 30 * 864e5;
     var ronds = (garde('adm-table') || []).filter(function (r) { return Date.now() - r.t < MOIS; });
+    var nuit = matchMedia('(prefers-color-scheme: dark)'), encre = function () { return nuit.matches ? '#fdfdfb' : '#1b1714'; }, biere = function () { return nuit.matches ? '#e2a33c' : '#a85f0a'; };
     var hasard = function (g) { return function () { g = (g * 16807) % 2147483647; return g / 2147483647; }; };
     var trait = function (x, y, rx, ry, g, a, large, coul, p) {
       var r = hasard(g + 7), n = 90, debut = r() * 6, w1 = r() * 6, w2 = r() * 6, i, t, e;
@@ -75,12 +76,12 @@
     var pose = function (p, q) {
       var d = Math.min(devicePixelRatio || 1, 2), l = table.clientWidth, h = table.clientHeight, u = l / 100;
       c.width = l * d; c.height = h * d; k.setTransform(d, 0, 0, d, 0, 0);
-      trait(l / 2, h / 2, l * .455, h * .42, 3, .9, 2.2, '#1b1714', p); trait(l / 2, h / 2 + u * 1.500, l * .457, h * .422, 11, .5, 1.200, '#1b1714', p);
+      trait(l / 2, h / 2, l * .455, h * .42, 3, .9, 2.2, encre(), p); trait(l / 2, h / 2 + u * 1.500, l * .457, h * .422, 11, .5, 1.200, encre(), p);
       if (p < 1) return;
-      [[.40, .42, 5, .5], [.585, .56, 9, .5]].forEach(function (r) { trait(l * r[0], h * r[1], u * 4.200, u * 2.200, r[2], r[3], u * .55, '#a85f0a', 1); });
+      [[.40, .42, 5, .5], [.585, .56, 9, .5]].forEach(function (r) { trait(l * r[0], h * r[1], u * 4.200, u * 2.200, r[2], r[3], u * .55, biere(), 1); });
       ronds.forEach(function (r, i) {
         var v = 1 - (Date.now() - r.t) / MOIS, dernier = i === ronds.length - 1 ? q : 1;
-        trait(l * r.x, h * r.y, u * 4.200, u * 2.200, r.g, .25 + .55 * v, u * .6, '#a85f0a', dernier); trait(l * r.x, h * r.y, u * 3.700, u * 1.900, r.g + 5, .2 * v, u * .25, '#a85f0a', dernier);
+        trait(l * r.x, h * r.y, u * 4.200, u * 2.200, r.g, .25 + .55 * v, u * .6, biere(), dernier); trait(l * r.x, h * r.y, u * 3.700, u * 1.900, r.g + 5, .2 * v, u * .25, biere(), dernier);
       });
     };
     var compte = function () { if (ronds.length && mots) mots.textContent = mots.dataset.apres; };
@@ -93,6 +94,7 @@
     });
     pose(calme.matches ? 1 : 0, 1); compte();
     if (!calme.matches) new IntersectionObserver(function (x, o) { if (x[0].isIntersecting) { o.disconnect(); joue(function (p) { pose(p, 1); }, 1500); } }, { threshold: .35 }).observe(table);
+    if (nuit.addEventListener) nuit.addEventListener('change', function () { pose(1, 1); });
     var lt = table.clientWidth; addEventListener('resize', function () { if (table.clientWidth !== lt) { lt = table.clientWidth; pose(1, 1); } });
   }
 

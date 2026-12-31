@@ -26,10 +26,22 @@
 :root{
   --toile:#fdfdfb; --encre:#1b1714; --douce:#5c554e; --mine:#8b887f; --fil:#d9d6cd;
   --rouge:#b3261e; --bleu:#2f5f7e; --ambre:#a85f0a;
+  --papier:#fff; --papier-vif:#fbf5ea; --voile:rgba(253,253,251,.92); --ombre:27,23,20; --lisere:rgba(27,23,20,.2);
+  color-scheme:light dark;
   --titre:'Grenze Gotisch','Iowan Old Style',Georgia,serif;
   --texte:'Grenze','Iowan Old Style',Georgia,serif;
   --frappe:'Moretti du gendarme','Touches manquantes','Courier New',monospace;
   --marge:clamp(1.25rem,5vw,5rem); --air:clamp(5rem,13vh,9.5rem); --barre:3.5rem;
+}
+
+/* La nuit. Quand l'appareil est en mode sombre, l'encre et la toile échangent leurs places. On écrit en blanc.
+   Le jour et la nuit doivent rester déclarés ici (color-scheme), sinon Safari et d'autres noircissent la page à leur façon et laissent des lettres noires sur fond noir. */
+@media screen and (prefers-color-scheme:dark){
+  :root{
+    --toile:#1b1714; --encre:#fdfdfb; --douce:#c6beb3; --mine:#a29a90; --fil:#3f3831;
+    --rouge:#f0776b; --bleu:#93c0dc; --ambre:#e2a33c;
+    --papier:#27211d; --papier-vif:#362e27; --voile:rgba(27,23,20,.92); --ombre:0,0,0; --lisere:rgba(253,253,251,.22);
+  }
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -78,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Les drapeaux et emblèmes, comme sur gurval.com, au bout de la barre */
 .langues{position:fixed;top:0;right:1rem;z-index:45;display:flex;align-items:center;gap:.1rem;height:var(--barre)}
 .drapeau{display:grid;place-items:center;width:30px;height:24px}
-.drapeau svg{display:block;width:24px;height:16px;box-shadow:0 0 0 1px rgba(27,23,20,.2);transition:transform .2s,opacity .2s}
+.drapeau svg{display:block;width:24px;height:16px;box-shadow:0 0 0 1px var(--lisere);transition:transform .2s,opacity .2s}
 a.drapeau svg{opacity:.9}
 a.drapeau:hover svg,a.drapeau:focus-visible svg{opacity:1;transform:scale(1.25)}
 .drapeau[aria-current] svg{box-shadow:0 0 0 1px var(--toile),0 0 0 2.5px var(--rouge)}
@@ -96,7 +108,7 @@ a.drapeau.absent:hover svg{opacity:.9;filter:none}
 .rouleau summary:hover::before{background:var(--toile)}
 .rouleau[open] summary{width:100%;justify-content:space-between;background:var(--encre);color:var(--toile);border-radius:6px 6px 0 0}
 .rouleau[open] summary::before{background:var(--toile)}
-.rouleau ol{list-style:none;margin:0;padding:1.5rem 1.6rem 1.7rem;background:var(--toile);border:1px solid var(--encre);border-width:0 1px;max-height:min(70vh,34rem);overflow:auto;box-shadow:0 -18px 50px rgba(27,23,20,.10)}
+.rouleau ol{list-style:none;margin:0;padding:1.5rem 1.6rem 1.7rem;background:var(--toile);border:1px solid var(--encre);border-width:0 1px;max-height:min(70vh,34rem);overflow:auto;box-shadow:0 -18px 50px rgba(var(--ombre),.10)}
 .rouleau li{display:grid;grid-template-columns:2.4rem 1fr;padding:.34rem 0}
 .rouleau li span{color:var(--mine)}
 .rouleau a{text-decoration:none}
@@ -135,7 +147,7 @@ a.drapeau.absent:hover svg{opacity:.9;filter:none}
 .legende-toile [data-phase]{min-width:7.5rem;color:var(--mine)}
 /* La touche rouge de la machine */
 .rouge{display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;min-height:44px}
-.rouge::before{content:'';width:1.5rem;height:1.2rem;border-radius:4px 4px 6px 6px;background:var(--rouge);box-shadow:0 3px 0 #7c1711;transition:transform .08s,box-shadow .08s}
+.rouge::before{content:'';width:1.5rem;height:1.2rem;border-radius:4px 4px 6px 6px;background:#b3261e;box-shadow:0 3px 0 #7c1711;transition:transform .08s,box-shadow .08s}
 .rouge:hover{color:var(--rouge)}
 .rouge:active::before{transform:translateY(3px);box-shadow:0 0 0 #7c1711}
 
@@ -225,12 +237,12 @@ figcaption{font-family:var(--frappe);font-size:.8rem;line-height:1.6;color:var(-
 
 /* ---------- La lettre ---------- */
 .lettre{margin-top:3rem}
-.papier{position:relative;max-width:44rem;margin:0 auto;padding:clamp(1.6rem,5vw,3.6rem) clamp(1.3rem,5vw,3.8rem);background:#fff;box-shadow:0 1px 0 var(--fil),0 18px 60px -28px rgba(27,23,20,.35);font-family:var(--frappe);font-size:clamp(.92rem,.85rem + .3vw,1.06rem);line-height:2.05;text-align:left}
+.papier{position:relative;max-width:44rem;margin:0 auto;padding:clamp(1.6rem,5vw,3.6rem) clamp(1.3rem,5vw,3.8rem);background:var(--papier);box-shadow:0 1px 0 var(--fil),0 18px 60px -28px rgba(var(--ombre),.35);font-family:var(--frappe);font-size:clamp(.92rem,.85rem + .3vw,1.06rem);line-height:2.05;text-align:left}
 .papier p{margin:0 0 1.15em;text-wrap:wrap}
 .blanc{display:inline;min-width:5ch;border:0;border-bottom:1px dotted var(--douce);background:none;font:inherit;color:var(--bleu);padding:.1em .3em;outline-offset:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .blanc:empty::before{content:attr(data-invite);color:var(--mine)}
 .blanc:hover{border-bottom-color:var(--rouge)}
-.blanc:focus{outline:0;border-bottom:1px solid var(--rouge);background:#fbf5ea}
+.blanc:focus{outline:0;border-bottom:1px solid var(--rouge);background:var(--papier-vif)}
 .envoyer{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;align-items:center;justify-content:center;margin:2.2rem 0 0;font-family:var(--frappe);font-size:.95rem}
 .ias{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0 0;font-family:var(--frappe);font-size:.86rem}
 .ias>*{min-height:44px;display:inline-flex;align-items:center;padding:.4rem 1rem;border:1px solid var(--mine);border-radius:4px;text-decoration:none;background:var(--toile)}
@@ -247,13 +259,13 @@ figcaption{font-family:var(--frappe);font-size:.8rem;line-height:1.6;color:var(-
 .tete{padding-top:clamp(7.5rem,17vh,11rem)}
 .tete h1{font-size:clamp(2.9rem,1.5rem + 5.6vw,6.4rem);max-width:15ch;margin-bottom:1.3rem}
 .tete .sous-titre{font-size:1.35em;line-height:1.35;max-width:32rem;margin-bottom:1.8rem}
-.video{position:relative;margin:3rem 0 0;aspect-ratio:16/9;background:var(--encre);overflow:hidden}
+.video{position:relative;margin:3rem 0 0;aspect-ratio:16/9;background:#1b1714;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#fff}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .video a:hover img{opacity:.95;transform:scale(1.02)}
 .video span{position:relative;font-family:var(--frappe);font-size:clamp(.86rem,.7rem + .5vw,1.05rem);background:var(--toile);color:var(--encre);padding:.8rem 1.3rem;border-radius:4px;box-shadow:0 3px 0 var(--encre)}
-.video a:hover span{background:var(--rouge);color:#fff}
+.video a:hover span{background:#b3261e;color:#fff}
 .sommaire{columns:2 17rem;column-gap:3rem;list-style:none;margin:1.8rem 0 0;padding:0;font-family:var(--frappe);font-size:.82rem;line-height:1.55}
 .sommaire li{break-inside:avoid;padding:.22rem 0;display:grid;grid-template-columns:4.2rem 1fr}
 .sommaire a{color:var(--rouge);text-decoration:none}
@@ -282,7 +294,7 @@ figcaption{font-family:var(--frappe);font-size:.8rem;line-height:1.6;color:var(-
 .passage span{display:block;font:400 .78rem/1.6 var(--frappe);color:var(--mine)}
 
 /* Un extrait du script, posé dans la marge */
-.extrait{margin:0;padding:1.4rem 1.5rem 1.5rem;background:#fff;box-shadow:0 14px 44px -24px rgba(27,23,20,.4);font-family:var(--frappe);font-size:.86rem;line-height:1.75;rotate:-.7deg}
+.extrait{margin:0;padding:1.4rem 1.5rem 1.5rem;background:var(--papier);box-shadow:0 14px 44px -24px rgba(var(--ombre),.4);font-family:var(--frappe);font-size:.86rem;line-height:1.75;rotate:-.7deg}
 .extrait p{margin:0 0 .9em}
 .extrait footer{color:var(--mine);font-size:.76rem}
 .colle{display:grid;gap:2.8rem}
@@ -338,7 +350,7 @@ aside .note:last-child{padding-bottom:0}
 
 /* Les symboles et les arbres des lieux */
 .comptoirs{list-style:none;margin:3.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.4rem clamp(1.4rem,2.6vw,2.6rem)}
-.embleme svg{display:block;width:5.4rem;height:3.6rem;box-shadow:0 0 0 1px rgba(27,23,20,.14),0 10px 26px -14px rgba(27,23,20,.45);margin-bottom:1.3rem}
+.embleme svg{display:block;width:5.4rem;height:3.6rem;box-shadow:0 0 0 1px rgba(var(--ombre),.14),0 10px 26px -14px rgba(var(--ombre),.45);margin-bottom:1.3rem}
 .comptoirs h3{margin-bottom:.5rem}
 .comptoirs p{font-size:.9em;line-height:1.48;margin-bottom:.8em}
 .comptoirs .frappe{font-size:.76rem;line-height:1.62;color:var(--douce)}
@@ -379,7 +391,7 @@ aside .note:last-child{padding-bottom:0}
 .pied .sante{max-width:84rem;margin:1.2rem auto 0;padding-top:1.4rem;border-top:1px solid var(--fil);color:var(--encre)}
 
 /* Le bandeau de consentement : deux boutons égaux */
-.consentement{position:fixed;left:1rem;bottom:1rem;z-index:50;max-width:23rem;background:var(--toile);border:1px solid var(--encre);padding:1.2rem 1.3rem 1.3rem;font-family:var(--frappe);font-size:.8rem;line-height:1.65;box-shadow:0 20px 60px -20px rgba(27,23,20,.4)}
+.consentement{position:fixed;left:1rem;bottom:1rem;z-index:50;max-width:23rem;background:var(--toile);border:1px solid var(--encre);padding:1.2rem 1.3rem 1.3rem;font-family:var(--frappe);font-size:.8rem;line-height:1.65;box-shadow:0 20px 60px -20px rgba(var(--ombre),.4)}
 .consentement p{margin:0 0 1rem}
 .consentement-boutons{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .consentement-boutons button{min-height:44px;border:1px solid var(--encre);border-radius:4px}
@@ -417,7 +429,7 @@ aside .note:last-child{padding-bottom:0}
   :root{--barre:3.6rem}
   .enseigne{font-size:min(1.55rem,calc((100vw - 202px)/8))}
   .langues{right:.6rem;display:grid;grid-template-columns:repeat(6,25px);align-content:center;gap:.1rem}
-  .en-haut .accueil .langues{top:.5rem;height:auto;padding:.2rem .35rem;background:rgba(253,253,251,.92);box-shadow:0 0 0 1px var(--fil)}
+  .en-haut .accueil .langues{top:.5rem;height:auto;padding:.2rem .35rem;background:var(--voile);box-shadow:0 0 0 1px var(--fil)}
   .drapeau{width:25px;height:24px}
   .drapeau svg{width:19.5px;height:13px}
   .voyage{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -476,4 +488,11 @@ aside .note:last-child{padding-bottom:0}
 :where(:root:lang(zh)) :is(em,cite){font-style:normal}
 :where(:root:lang(zh)) em{text-emphasis:dot;text-emphasis-position:under right}
 :where(:root:lang(zh)) .grand{max-width:26ch}
+/* De nuit, la gravure et les feuillets passent en blanc sur noir. Les lavis restent en couleur. */
+@media screen and (prefers-color-scheme:dark){
+  .dessin .lavis{mix-blend-mode:normal;filter:opacity(.62)}
+  .gravure:not(.moretti) img,.origine img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  .gravure.moretti img{mix-blend-mode:normal}
+  .verre [stroke]{stroke:var(--encre)}
+}
 @media print{.rouleau,.verre,.legende-toile,.consentement,.langues,.entete nav{display:none}.entete{position:absolute;background:none;border:0}}

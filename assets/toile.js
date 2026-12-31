@@ -17,7 +17,10 @@
     addEventListener('pagehide', quitte); document.addEventListener('visibilitychange', function () { if (document.hidden) quitte(); else sessionStorage.setItem('adm-peint', '1'); });
     addEventListener('pageshow', function (e) { if (e.persisted) sessionStorage.setItem('adm-peint', '1'); });
   } catch (e) {}
-  var ENCRE = '27,23,20', MINE = '74,86,104';
+  /* De nuit, le trait passe en blanc, comme les lettres. */
+  var NUIT = matchMedia('(prefers-color-scheme: dark)'), ENCRE, MINE;
+  function encres() { ENCRE = NUIT.matches ? '253,253,251' : '27,23,20'; MINE = NUIT.matches ? '176,188,204' : '74,86,104'; }
+  encres();
   /* Les mots des quatre temps viennent de la page, donc de sa langue. */
   var porte = document.querySelector('[data-phases]'), TEMPS = (porte ? porte.dataset.phases : '|||').split('|');
 
@@ -369,6 +372,8 @@
         l0 = b.clientWidth; h0 = b.clientHeight; T.P = null; T.mesure(); T.ouvre(T.n, true);
       }, 220);
     });
+    /* le jour tombe ou se lève pendant la visite : on redessine avec la bonne encre */
+    if (NUIT.addEventListener) NUIT.addEventListener('change', function () { encres(); T.P = null; T.mesure(); T.ouvre(T.n, true); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { T.enVue = x[0].isIntersecting; }, { threshold: .15 }).observe(b);
     window.laToile = T;
   }

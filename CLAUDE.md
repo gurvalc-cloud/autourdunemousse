@@ -42,6 +42,10 @@ Ajouter une langue, c'est aussi ajouter son lieu dans `SYMBOLES` et changer les 
 
 Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICES`.
 
+## Le jour et la nuit
+
+Fond blanc et encre noire le jour, l'inverse quand l'appareil est en mode sombre (31/12/2026). Les couleurs de nuit sont dans deux blocs `prefers-color-scheme:dark` de `styles.css`, les variables en haut, la gravure, les feuillets et les lavis à la fin. `toile.js` et `scripts.js` choisissent leur encre avec `matchMedia`. Une couleur nouvelle passe par une variable, jamais en dur. Ne pas retirer `color-scheme` (balise et `:root`), sinon Safari 27.3 noircit la page à sa façon et laisse le titre en noir.
+
 ## Sécurité
 
 - La politique de sécurité (CSP) est dans chaque page, constante `POLITIQUE` de `generer.py`. Tout nouveau service extérieur doit y être ajouté, sinon le navigateur le refuse. Un script écrit dans la page doit y avoir son empreinte.
@@ -53,4 +57,4 @@ Les polices de chaque écriture sont dans `styles.css` (`:root:lang`) et `POLICE
 
 ## Règles d'écriture
 
-Pas de tiret cadratin. Pas de phrase ni de titre coupé en deux par un deux-points. Ne rien inventer sur les personnes. Une note de marge a toujours sa source. Fond blanc, pas de carte, pas de mouvement perpétuel, tout reste lisible sans JavaScript et sans animation.
+Pas de tiret cadratin. Pas de phrase ni de titre coupé en deux par un deux-points. Ne rien inventer sur les personnes. Une note de marge a toujours sa source. Fond blanc le jour, pas de carte, pas de mouvement perpétuel, tout reste lisible sans JavaScript et sans animation.

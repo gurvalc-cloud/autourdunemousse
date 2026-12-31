@@ -474,7 +474,7 @@ def compose(nom, L):
             f'<meta property="og:type" content="{"article" if nom.startswith("episode") else "website"}"><meta property="og:site_name" content="Autour d\'une mousse"><meta property="og:locale" content="{l["locale"]}">'
             f'<meta property="og:title" content="{e(p["titre"])}"><meta property="og:description" content="{e(p["description"])}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{partage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(oeuvres()[0]["alt"])}"><meta name="twitter:card" content="summary_large_image">\n'
-            f'<meta name="theme-color" content="#fdfdfb"><link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon.webp" type="image/webp" sizes="any"><link rel="apple-touch-icon" href="{r}assets/icone-180.png">\n'
+            f'<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fdfdfb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b1714" media="(prefers-color-scheme: dark)"><link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon.webp" type="image/webp" sizes="any"><link rel="apple-touch-icon" href="{r}assets/icone-180.png">\n'
             f'{polices}\n<link rel="stylesheet" href="{r}styles.css?v={empreinte("styles.css")}">\n'
             f'<script>{ANIME}</script>\n'
             f'<script type="application/ld+json">{donnees_structurees(nom, p, url, L)}</script>\n</head>\n<body id="haut" class="{p.get("classe", "")}">\n'

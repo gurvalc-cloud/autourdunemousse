@@ -26,7 +26,7 @@
 :root{
   --toile:#fdfdfb; --encre:#1b1714; --douce:#5c554e; --mine:#8b887f; --fil:#d9d6cd;
   --rouge:#b3261e; --bleu:#2f5f7e; --ambre:#a85f0a;
-  --papier:#fff; --papier-vif:#fbf5ea; --voile:rgba(253,253,251,.92); --ombre:27,23,20; --lisere:rgba(27,23,20,.2);
+  --papier:#fff; --papier-vif:#fbf5ea; --voile:rgba(253,253,251,.92); --ombre:27,23,20; --lisere:rgba(27,23,20,.2); --marie-louise:#fdfdfb;
   color-scheme:light dark;
   --titre:'Grenze Gotisch','Iowan Old Style',Georgia,serif;
   --texte:'Grenze','Iowan Old Style',Georgia,serif;
@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .drapeau svg{display:block;width:24px;height:16px;box-shadow:0 0 0 1px var(--lisere);transition:transform .2s,opacity .2s}
 a.drapeau svg{opacity:.9}
 a.drapeau:hover svg,a.drapeau:focus-visible svg{opacity:1;transform:scale(1.25)}
-.drapeau[aria-current] svg{box-shadow:0 0 0 1px var(--toile),0 0 0 2.5px var(--rouge)}
+.drapeau[aria-current] svg{box-shadow:0 0 0 1px var(--marie-louise),0 0 0 2.5px var(--rouge)}
 a.drapeau.absent svg{opacity:.4;filter:grayscale(1)}
 a.drapeau.absent:hover svg{opacity:.9;filter:none}
 
@@ -494,5 +494,6 @@ aside .note:last-child{padding-bottom:0}
   .gravure:not(.moretti) img,.origine img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
   .gravure.moretti img{mix-blend-mode:normal}
   .verre [stroke]{stroke:var(--encre)}
+  a.drapeau:not(.absent) svg{opacity:1}
 }
 @media print{.rouleau,.verre,.legende-toile,.consentement,.langues,.entete nav{display:none}.entete{position:absolute;background:none;border:0}}
